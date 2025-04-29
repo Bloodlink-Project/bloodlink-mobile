@@ -20,7 +20,6 @@ class Register implements UseCase<User, RegisterParams> {
     return await repository.register(
         firstName: params.firstName,
         lastName: params.lastName,
-        dateOfBirth: params.dateOfBirth,
         email: params.email,
         password: params.password);
   }
@@ -31,16 +30,13 @@ class RegisterParams extends Equatable {
   final String lastName;
   final String email;
   final String password;
-  final DateTime dateOfBirth;
 
   const RegisterParams(
       {required this.firstName,
       required this.lastName,
-      required this.dateOfBirth,
       required this.email,
       required this.password});
 
   @override
-  List<Object?> get props =>
-      [firstName, lastName, dateOfBirth, email, password];
+  List<Object?> get props => [firstName, lastName, email, password];
 }

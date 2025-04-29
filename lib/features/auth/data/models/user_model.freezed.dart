@@ -17,15 +17,22 @@ T _$identity<T>(T value) => value;
 mixin _$UserModel {
   String get id;
   String get email;
+  @JsonKey(name: 'first_name')
   String get firstName;
+  @JsonKey(name: 'last_name')
   String get lastName;
-  Gender get gender;
-  DateTime get dateOfBirth;
+  Gender? get gender;
+  @JsonKey(name: 'date_of_birth')
+  DateTime? get dateOfBirth;
+  @JsonKey(name: 'is_active')
   bool get isActive;
-  String get userToken;
+  @JsonKey(name: 'phone_number')
   String? get phoneNumber;
+  @JsonKey(name: 'blood_group')
   BloodGroup? get bloodGroup;
+  @JsonKey(name: 'last_donation_date')
   DateTime? get lastDonationDate;
+  @JsonKey(name: 'is_eligible')
   bool? get isEligible;
 
   /// Create a copy of UserModel
@@ -54,8 +61,6 @@ mixin _$UserModel {
                 other.dateOfBirth == dateOfBirth) &&
             (identical(other.isActive, isActive) ||
                 other.isActive == isActive) &&
-            (identical(other.userToken, userToken) ||
-                other.userToken == userToken) &&
             (identical(other.phoneNumber, phoneNumber) ||
                 other.phoneNumber == phoneNumber) &&
             (identical(other.bloodGroup, bloodGroup) ||
@@ -77,7 +82,6 @@ mixin _$UserModel {
       gender,
       dateOfBirth,
       isActive,
-      userToken,
       phoneNumber,
       bloodGroup,
       lastDonationDate,
@@ -85,7 +89,7 @@ mixin _$UserModel {
 
   @override
   String toString() {
-    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, userToken: $userToken, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible)';
+    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible)';
   }
 }
 
@@ -97,16 +101,15 @@ abstract mixin class $UserModelCopyWith<$Res> {
   $Res call(
       {String id,
       String email,
-      String firstName,
-      String lastName,
-      Gender gender,
-      DateTime dateOfBirth,
-      bool isActive,
-      String userToken,
-      String? phoneNumber,
-      BloodGroup? bloodGroup,
-      DateTime? lastDonationDate,
-      bool? isEligible});
+      @JsonKey(name: 'first_name') String firstName,
+      @JsonKey(name: 'last_name') String lastName,
+      Gender? gender,
+      @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
+      @JsonKey(name: 'is_active') bool isActive,
+      @JsonKey(name: 'phone_number') String? phoneNumber,
+      @JsonKey(name: 'blood_group') BloodGroup? bloodGroup,
+      @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
+      @JsonKey(name: 'is_eligible') bool? isEligible});
 }
 
 /// @nodoc
@@ -125,10 +128,9 @@ class _$UserModelCopyWithImpl<$Res> implements $UserModelCopyWith<$Res> {
     Object? email = null,
     Object? firstName = null,
     Object? lastName = null,
-    Object? gender = null,
-    Object? dateOfBirth = null,
+    Object? gender = freezed,
+    Object? dateOfBirth = freezed,
     Object? isActive = null,
-    Object? userToken = null,
     Object? phoneNumber = freezed,
     Object? bloodGroup = freezed,
     Object? lastDonationDate = freezed,
@@ -151,22 +153,18 @@ class _$UserModelCopyWithImpl<$Res> implements $UserModelCopyWith<$Res> {
           ? _self.lastName
           : lastName // ignore: cast_nullable_to_non_nullable
               as String,
-      gender: null == gender
+      gender: freezed == gender
           ? _self.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as Gender,
-      dateOfBirth: null == dateOfBirth
+              as Gender?,
+      dateOfBirth: freezed == dateOfBirth
           ? _self.dateOfBirth
           : dateOfBirth // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as DateTime?,
       isActive: null == isActive
           ? _self.isActive
           : isActive // ignore: cast_nullable_to_non_nullable
               as bool,
-      userToken: null == userToken
-          ? _self.userToken
-          : userToken // ignore: cast_nullable_to_non_nullable
-              as String,
       phoneNumber: freezed == phoneNumber
           ? _self.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable
@@ -193,16 +191,15 @@ class _UserModel extends UserModel {
   const _UserModel(
       {required this.id,
       required this.email,
-      required this.firstName,
-      required this.lastName,
-      required this.gender,
-      required this.dateOfBirth,
-      required this.isActive,
-      required this.userToken,
-      this.phoneNumber,
-      this.bloodGroup,
-      this.lastDonationDate,
-      this.isEligible})
+      @JsonKey(name: 'first_name') required this.firstName,
+      @JsonKey(name: 'last_name') required this.lastName,
+      this.gender,
+      @JsonKey(name: 'date_of_birth') this.dateOfBirth,
+      @JsonKey(name: 'is_active') required this.isActive,
+      @JsonKey(name: 'phone_number') this.phoneNumber,
+      @JsonKey(name: 'blood_group') this.bloodGroup,
+      @JsonKey(name: 'last_donation_date') this.lastDonationDate,
+      @JsonKey(name: 'is_eligible') this.isEligible})
       : super._();
   factory _UserModel.fromJson(Map<String, dynamic> json) =>
       _$UserModelFromJson(json);
@@ -212,24 +209,30 @@ class _UserModel extends UserModel {
   @override
   final String email;
   @override
+  @JsonKey(name: 'first_name')
   final String firstName;
   @override
+  @JsonKey(name: 'last_name')
   final String lastName;
   @override
-  final Gender gender;
+  final Gender? gender;
   @override
-  final DateTime dateOfBirth;
+  @JsonKey(name: 'date_of_birth')
+  final DateTime? dateOfBirth;
   @override
+  @JsonKey(name: 'is_active')
   final bool isActive;
   @override
-  final String userToken;
-  @override
+  @JsonKey(name: 'phone_number')
   final String? phoneNumber;
   @override
+  @JsonKey(name: 'blood_group')
   final BloodGroup? bloodGroup;
   @override
+  @JsonKey(name: 'last_donation_date')
   final DateTime? lastDonationDate;
   @override
+  @JsonKey(name: 'is_eligible')
   final bool? isEligible;
 
   /// Create a copy of UserModel
@@ -263,8 +266,6 @@ class _UserModel extends UserModel {
                 other.dateOfBirth == dateOfBirth) &&
             (identical(other.isActive, isActive) ||
                 other.isActive == isActive) &&
-            (identical(other.userToken, userToken) ||
-                other.userToken == userToken) &&
             (identical(other.phoneNumber, phoneNumber) ||
                 other.phoneNumber == phoneNumber) &&
             (identical(other.bloodGroup, bloodGroup) ||
@@ -286,7 +287,6 @@ class _UserModel extends UserModel {
       gender,
       dateOfBirth,
       isActive,
-      userToken,
       phoneNumber,
       bloodGroup,
       lastDonationDate,
@@ -294,7 +294,7 @@ class _UserModel extends UserModel {
 
   @override
   String toString() {
-    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, userToken: $userToken, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible)';
+    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible)';
   }
 }
 
@@ -309,16 +309,15 @@ abstract mixin class _$UserModelCopyWith<$Res>
   $Res call(
       {String id,
       String email,
-      String firstName,
-      String lastName,
-      Gender gender,
-      DateTime dateOfBirth,
-      bool isActive,
-      String userToken,
-      String? phoneNumber,
-      BloodGroup? bloodGroup,
-      DateTime? lastDonationDate,
-      bool? isEligible});
+      @JsonKey(name: 'first_name') String firstName,
+      @JsonKey(name: 'last_name') String lastName,
+      Gender? gender,
+      @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
+      @JsonKey(name: 'is_active') bool isActive,
+      @JsonKey(name: 'phone_number') String? phoneNumber,
+      @JsonKey(name: 'blood_group') BloodGroup? bloodGroup,
+      @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
+      @JsonKey(name: 'is_eligible') bool? isEligible});
 }
 
 /// @nodoc
@@ -337,10 +336,9 @@ class __$UserModelCopyWithImpl<$Res> implements _$UserModelCopyWith<$Res> {
     Object? email = null,
     Object? firstName = null,
     Object? lastName = null,
-    Object? gender = null,
-    Object? dateOfBirth = null,
+    Object? gender = freezed,
+    Object? dateOfBirth = freezed,
     Object? isActive = null,
-    Object? userToken = null,
     Object? phoneNumber = freezed,
     Object? bloodGroup = freezed,
     Object? lastDonationDate = freezed,
@@ -363,22 +361,18 @@ class __$UserModelCopyWithImpl<$Res> implements _$UserModelCopyWith<$Res> {
           ? _self.lastName
           : lastName // ignore: cast_nullable_to_non_nullable
               as String,
-      gender: null == gender
+      gender: freezed == gender
           ? _self.gender
           : gender // ignore: cast_nullable_to_non_nullable
-              as Gender,
-      dateOfBirth: null == dateOfBirth
+              as Gender?,
+      dateOfBirth: freezed == dateOfBirth
           ? _self.dateOfBirth
           : dateOfBirth // ignore: cast_nullable_to_non_nullable
-              as DateTime,
+              as DateTime?,
       isActive: null == isActive
           ? _self.isActive
           : isActive // ignore: cast_nullable_to_non_nullable
               as bool,
-      userToken: null == userToken
-          ? _self.userToken
-          : userToken // ignore: cast_nullable_to_non_nullable
-              as String,
       phoneNumber: freezed == phoneNumber
           ? _self.phoneNumber
           : phoneNumber // ignore: cast_nullable_to_non_nullable

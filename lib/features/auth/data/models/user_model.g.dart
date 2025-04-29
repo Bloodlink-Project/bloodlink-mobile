@@ -9,34 +9,34 @@ part of 'user_model.dart';
 _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
       id: json['id'] as String,
       email: json['email'] as String,
-      firstName: json['firstName'] as String,
-      lastName: json['lastName'] as String,
-      gender: $enumDecode(_$GenderEnumMap, json['gender']),
-      dateOfBirth: DateTime.parse(json['dateOfBirth'] as String),
-      isActive: json['isActive'] as bool,
-      userToken: json['userToken'] as String,
-      phoneNumber: json['phoneNumber'] as String?,
-      bloodGroup: $enumDecodeNullable(_$BloodGroupEnumMap, json['bloodGroup']),
-      lastDonationDate: json['lastDonationDate'] == null
+      firstName: json['first_name'] as String,
+      lastName: json['last_name'] as String,
+      gender: $enumDecodeNullable(_$GenderEnumMap, json['gender']),
+      dateOfBirth: json['date_of_birth'] == null
           ? null
-          : DateTime.parse(json['lastDonationDate'] as String),
-      isEligible: json['isEligible'] as bool?,
+          : DateTime.parse(json['date_of_birth'] as String),
+      isActive: json['is_active'] as bool,
+      phoneNumber: json['phone_number'] as String?,
+      bloodGroup: $enumDecodeNullable(_$BloodGroupEnumMap, json['blood_group']),
+      lastDonationDate: json['last_donation_date'] == null
+          ? null
+          : DateTime.parse(json['last_donation_date'] as String),
+      isEligible: json['is_eligible'] as bool?,
     );
 
 Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'email': instance.email,
-      'firstName': instance.firstName,
-      'lastName': instance.lastName,
-      'gender': _$GenderEnumMap[instance.gender]!,
-      'dateOfBirth': instance.dateOfBirth.toIso8601String(),
-      'isActive': instance.isActive,
-      'userToken': instance.userToken,
-      'phoneNumber': instance.phoneNumber,
-      'bloodGroup': _$BloodGroupEnumMap[instance.bloodGroup],
-      'lastDonationDate': instance.lastDonationDate?.toIso8601String(),
-      'isEligible': instance.isEligible,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'gender': _$GenderEnumMap[instance.gender],
+      'date_of_birth': instance.dateOfBirth?.toIso8601String(),
+      'is_active': instance.isActive,
+      'phone_number': instance.phoneNumber,
+      'blood_group': _$BloodGroupEnumMap[instance.bloodGroup],
+      'last_donation_date': instance.lastDonationDate?.toIso8601String(),
+      'is_eligible': instance.isEligible,
     };
 
 const _$GenderEnumMap = {

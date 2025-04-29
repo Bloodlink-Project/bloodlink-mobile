@@ -21,15 +21,15 @@ void main() {
   });
 
   var user = User(
-      id: 'cab1e0c4-3f8d-4a2b-9f5e-6a7c8d9e1f2',
-      firstName: 'Abebe',
-      lastName: 'Kebede',
-      phoneNumber: '1234567890',
-      dateOfBirth: DateTime(2000, 1, 1),
-      email: 'abebe@gmail.com',
-      gender: Gender.male,
-      isActive: true,
-      userToken: '');
+    id: 'cab1e0c4-3f8d-4a2b-9f5e-6a7c8d9e1f2',
+    firstName: 'Abebe',
+    lastName: 'Kebede',
+    phoneNumber: '1234567890',
+    dateOfBirth: DateTime(2000, 1, 1),
+    email: 'abebe@gmail.com',
+    gender: Gender.male,
+    isActive: true,
+  );
 
   test('should get the current user from the repository', () async {
     // Arrange

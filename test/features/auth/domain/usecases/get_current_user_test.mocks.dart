@@ -64,7 +64,6 @@ class MockAuthRepository extends _i1.Mock implements _i3.AuthRepository {
     required String? lastName,
     required String? email,
     required String? password,
-    required DateTime? dateOfBirth,
   }) =>
       (super.noSuchMethod(
             Invocation.method(#register, [], {
@@ -72,7 +71,6 @@ class MockAuthRepository extends _i1.Mock implements _i3.AuthRepository {
               #lastName: lastName,
               #email: email,
               #password: password,
-              #dateOfBirth: dateOfBirth,
             }),
             returnValue: _i4.Future<_i2.Either<_i5.Failure, _i6.User>>.value(
               _FakeEither_0<_i5.Failure, _i6.User>(
@@ -82,7 +80,6 @@ class MockAuthRepository extends _i1.Mock implements _i3.AuthRepository {
                   #lastName: lastName,
                   #email: email,
                   #password: password,
-                  #dateOfBirth: dateOfBirth,
                 }),
               ),
             ),

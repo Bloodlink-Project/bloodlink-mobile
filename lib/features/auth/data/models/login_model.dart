@@ -1,38 +1,17 @@
-import 'package:equatable/equatable.dart';
+import 'package:freezed_annotation/freezed_annotation.dart';
 
-class AccessToken extends Equatable {
-  final String token;
+part 'login_model.freezed.dart';
+part 'login_model.g.dart';
 
-  const AccessToken({
-    required this.token,
-  });
+@freezed
+abstract class LoginModel with _$LoginModel {
+  const factory LoginModel({
+    required String email,
+    required String password,
+  }) = _LoginModel;
 
-  factory AccessToken.fromJson(Map<String, dynamic> json) {
-    return AccessToken(
-      token: json['access_token'],
-    );
-  }
+  const LoginModel._();
 
-  @override
-  List<Object> get props => [token];
-}
-
-class LoginModel extends Equatable {
-  final String email;
-  final String password;
-
-  const LoginModel({
-    required this.email,
-    required this.password,
-  });
-
-  Map<String, dynamic> toJson() {
-    return {
-      'email': email,
-      'password': password,
-    };
-  }
-
-  @override
-  List<Object> get props => [email, password];
+  factory LoginModel.fromJson(Map<String, dynamic> json) =>
+      _$LoginModelFromJson(json);
 }

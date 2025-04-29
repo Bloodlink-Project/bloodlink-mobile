@@ -6,9 +6,8 @@ part 'register_model.g.dart';
 @freezed
 abstract class RegisterModel with _$RegisterModel {
   const factory RegisterModel({
-    required String firstName,
-    required String lastName,
-    required DateTime dateOfBirth,
+    @JsonKey(name: 'first_name') required String firstName,
+    @JsonKey(name: 'last_name') required String lastName,
     required String email,
     required String password,
   }) = _RegisterModel;

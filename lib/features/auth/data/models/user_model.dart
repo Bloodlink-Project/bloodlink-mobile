@@ -14,16 +14,15 @@ abstract class UserModel with _$UserModel {
   const factory UserModel({
     required String id,
     required String email,
-    required String firstName,
-    required String lastName,
-    required Gender gender,
-    required DateTime dateOfBirth,
-    required bool isActive,
-    required String userToken,
-    String? phoneNumber,
-    BloodGroup? bloodGroup,
-    DateTime? lastDonationDate,
-    bool? isEligible,
+    @JsonKey(name: 'first_name') required String firstName,
+    @JsonKey(name: 'last_name') required String lastName,
+    Gender? gender,
+    @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
+    @JsonKey(name: 'is_active') required bool isActive,
+    @JsonKey(name: 'phone_number') String? phoneNumber,
+    @JsonKey(name: 'blood_group') BloodGroup? bloodGroup,
+    @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
+    @JsonKey(name: 'is_eligible') bool? isEligible,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -38,7 +37,6 @@ abstract class UserModel with _$UserModel {
         gender: gender,
         dateOfBirth: dateOfBirth,
         isActive: isActive,
-        userToken: userToken,
         phoneNumber: phoneNumber,
         bloodGroup: bloodGroup,
         lastDonationDate: lastDonationDate,

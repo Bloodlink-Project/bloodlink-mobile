@@ -8,28 +8,26 @@ class User extends Equatable {
   final String email;
   final String firstName;
   final String lastName;
-  final Gender gender;
-  final DateTime dateOfBirth;
+  final Gender? gender;
+  final DateTime? dateOfBirth;
   final String? phoneNumber;
   final BloodGroup? bloodGroup;
   final DateTime? lastDonationDate;
   final bool? isEligible;
   final bool isActive;
-  final String userToken;
 
   const User({
     required this.id,
     required this.email,
     required this.firstName,
     required this.lastName,
-    required this.gender,
-    required this.dateOfBirth,
+    this.gender,
+    this.dateOfBirth,
     this.phoneNumber,
     this.bloodGroup,
     this.lastDonationDate,
     this.isEligible,
     required this.isActive,
-    required this.userToken,
   });
 
   @override
@@ -45,6 +43,5 @@ class User extends Equatable {
         lastDonationDate,
         isEligible,
         isActive,
-        userToken,
       ];
 }

@@ -8,18 +8,16 @@ part of 'register_model.dart';
 
 _RegisterModel _$RegisterModelFromJson(Map<String, dynamic> json) =>
     _RegisterModel(
-      firstName: json['firstName'] as String,
-      lastName: json['lastName'] as String,
-      dateOfBirth: DateTime.parse(json['dateOfBirth'] as String),
+      firstName: json['first_name'] as String,
+      lastName: json['last_name'] as String,
       email: json['email'] as String,
       password: json['password'] as String,
     );
 
 Map<String, dynamic> _$RegisterModelToJson(_RegisterModel instance) =>
     <String, dynamic>{
-      'firstName': instance.firstName,
-      'lastName': instance.lastName,
-      'dateOfBirth': instance.dateOfBirth.toIso8601String(),
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
       'email': instance.email,
       'password': instance.password,
     };

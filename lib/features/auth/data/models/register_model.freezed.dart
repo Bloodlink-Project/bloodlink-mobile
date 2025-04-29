@@ -15,9 +15,10 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$RegisterModel {
+  @JsonKey(name: 'first_name')
   String get firstName;
+  @JsonKey(name: 'last_name')
   String get lastName;
-  DateTime get dateOfBirth;
   String get email;
   String get password;
 
@@ -41,8 +42,6 @@ mixin _$RegisterModel {
                 other.firstName == firstName) &&
             (identical(other.lastName, lastName) ||
                 other.lastName == lastName) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.password, password) ||
                 other.password == password));
@@ -50,12 +49,12 @@ mixin _$RegisterModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, firstName, lastName, dateOfBirth, email, password);
+  int get hashCode =>
+      Object.hash(runtimeType, firstName, lastName, email, password);
 
   @override
   String toString() {
-    return 'RegisterModel(firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, email: $email, password: $password)';
+    return 'RegisterModel(firstName: $firstName, lastName: $lastName, email: $email, password: $password)';
   }
 }
 
@@ -66,9 +65,8 @@ abstract mixin class $RegisterModelCopyWith<$Res> {
       _$RegisterModelCopyWithImpl;
   @useResult
   $Res call(
-      {String firstName,
-      String lastName,
-      DateTime dateOfBirth,
+      {@JsonKey(name: 'first_name') String firstName,
+      @JsonKey(name: 'last_name') String lastName,
       String email,
       String password});
 }
@@ -88,7 +86,6 @@ class _$RegisterModelCopyWithImpl<$Res>
   $Res call({
     Object? firstName = null,
     Object? lastName = null,
-    Object? dateOfBirth = null,
     Object? email = null,
     Object? password = null,
   }) {
@@ -101,10 +98,6 @@ class _$RegisterModelCopyWithImpl<$Res>
           ? _self.lastName
           : lastName // ignore: cast_nullable_to_non_nullable
               as String,
-      dateOfBirth: null == dateOfBirth
-          ? _self.dateOfBirth
-          : dateOfBirth // ignore: cast_nullable_to_non_nullable
-              as DateTime,
       email: null == email
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable
@@ -121,9 +114,8 @@ class _$RegisterModelCopyWithImpl<$Res>
 @JsonSerializable()
 class _RegisterModel extends RegisterModel {
   const _RegisterModel(
-      {required this.firstName,
-      required this.lastName,
-      required this.dateOfBirth,
+      {@JsonKey(name: 'first_name') required this.firstName,
+      @JsonKey(name: 'last_name') required this.lastName,
       required this.email,
       required this.password})
       : super._();
@@ -131,11 +123,11 @@ class _RegisterModel extends RegisterModel {
       _$RegisterModelFromJson(json);
 
   @override
+  @JsonKey(name: 'first_name')
   final String firstName;
   @override
+  @JsonKey(name: 'last_name')
   final String lastName;
-  @override
-  final DateTime dateOfBirth;
   @override
   final String email;
   @override
@@ -165,8 +157,6 @@ class _RegisterModel extends RegisterModel {
                 other.firstName == firstName) &&
             (identical(other.lastName, lastName) ||
                 other.lastName == lastName) &&
-            (identical(other.dateOfBirth, dateOfBirth) ||
-                other.dateOfBirth == dateOfBirth) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.password, password) ||
                 other.password == password));
@@ -174,12 +164,12 @@ class _RegisterModel extends RegisterModel {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, firstName, lastName, dateOfBirth, email, password);
+  int get hashCode =>
+      Object.hash(runtimeType, firstName, lastName, email, password);
 
   @override
   String toString() {
-    return 'RegisterModel(firstName: $firstName, lastName: $lastName, dateOfBirth: $dateOfBirth, email: $email, password: $password)';
+    return 'RegisterModel(firstName: $firstName, lastName: $lastName, email: $email, password: $password)';
   }
 }
 
@@ -192,9 +182,8 @@ abstract mixin class _$RegisterModelCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {String firstName,
-      String lastName,
-      DateTime dateOfBirth,
+      {@JsonKey(name: 'first_name') String firstName,
+      @JsonKey(name: 'last_name') String lastName,
       String email,
       String password});
 }
@@ -214,7 +203,6 @@ class __$RegisterModelCopyWithImpl<$Res>
   $Res call({
     Object? firstName = null,
     Object? lastName = null,
-    Object? dateOfBirth = null,
     Object? email = null,
     Object? password = null,
   }) {
@@ -227,10 +215,6 @@ class __$RegisterModelCopyWithImpl<$Res>
           ? _self.lastName
           : lastName // ignore: cast_nullable_to_non_nullable
               as String,
-      dateOfBirth: null == dateOfBirth
-          ? _self.dateOfBirth
-          : dateOfBirth // ignore: cast_nullable_to_non_nullable
-              as DateTime,
       email: null == email
           ? _self.email
           : email // ignore: cast_nullable_to_non_nullable
