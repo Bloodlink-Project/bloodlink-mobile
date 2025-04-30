@@ -22,8 +22,8 @@ void main() {
         client: mockClient);
   });
 
-  const tUrl = 'http://localhost:3000/products';
-  const tBody = {'name': 'HP Victus 15', 'price': '123.45'};
+  const tUrl = 'http://localhost:8000/api/v1';
+  const tBody = {'email': 'abebe@gmail.com', 'password': 'password'};
   const tResponse = HttpResponse(body: '', statusCode: 200);
 
   group('get', () {
