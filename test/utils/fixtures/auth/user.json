@@ -1,0 +1,20 @@
+{
+  "id": "28a45b25-316d-4126-9bf7-fbe803f5a7b8",
+  "created_at": "2025-04-29T14:04:46.223962",
+  "updated_at": "2025-04-29T14:04:46.223977",
+  "email": "abebe@gmail.com",
+  "first_name": "Abebe",
+  "last_name": "Kebede",
+  "is_active": true,
+  "is_superuser": null,
+  "role": null,
+  "gender": null,
+  "date_of_birth": null,
+  "blood_group": null,
+  "last_donation_date": null,
+  "is_eligible": null,
+  "managed_collection_center": null,
+  "hospital": null,
+  "administered_transfusions": null,
+  "phone_number": null
+}
