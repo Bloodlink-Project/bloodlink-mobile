@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/exception.dart';
@@ -42,6 +44,14 @@ class AuthRepositoryImpl implements AuthRepository {
         return Right(response.user.toEntity());
       } on ServerException {
         return const Left(ServerFailure('Unable to login'));
+      } on AuthenticationException {
+        return Left(
+          AuthFailure.invalidCredentials(),
+        );
+      } on CacheException {
+        return const Left(CacheFailure('Unable to cache user data'));
+      } catch (e) {
+        return const Left(ServerFailure('An unknown error occurred'));
       }
     } else {
       return const Left(NetworkFailure());
@@ -62,9 +72,11 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Failure, User>> getCurrentUser() async {
     try {
+      log('Getting current user from local data source...');
       final user = await localDataSource.getUser();
       client.authToken = await localDataSource.getToken();
-
+      log('User token: ${await localDataSource.getToken()}');
+      log('User: ${user.toJson()}');
       return Right(user.toEntity());
     } on CacheException {
       return Left(AuthFailure.tokenExpired());
@@ -91,6 +103,14 @@ class AuthRepositoryImpl implements AuthRepository {
         return Right(user.toEntity());
       } on ServerException {
         return const Left(ServerFailure('Unable to register'));
+      } on AuthenticationException {
+        return Left(
+          AuthFailure.emailAlreadyInUse(),
+        );
+      } on CacheException {
+        return const Left(CacheFailure('Unable to cache user data'));
+      } catch (e) {
+        return const Left(ServerFailure('An unknown error occurred'));
       }
     } else {
       return const Left(NetworkFailure());

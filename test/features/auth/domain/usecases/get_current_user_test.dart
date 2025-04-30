@@ -1,9 +1,9 @@
-import 'package:bloodlink/features/auth/domain/entities/gender.dart';
-import 'package:dartz/dartz.dart';
 import 'package:bloodlink/core/usecase.dart';
+import 'package:bloodlink/features/auth/domain/entities/gender.dart';
 import 'package:bloodlink/features/auth/domain/entities/user.dart';
 import 'package:bloodlink/features/auth/domain/repositories/auth_repository.dart';
 import 'package:bloodlink/features/auth/domain/usecases/get_current_user.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';

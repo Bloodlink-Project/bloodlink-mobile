@@ -1,8 +1,8 @@
 import 'package:bloodlink/features/auth/domain/entities/gender.dart';
-import 'package:dartz/dartz.dart';
 import 'package:bloodlink/features/auth/domain/entities/user.dart';
 import 'package:bloodlink/features/auth/domain/repositories/auth_repository.dart';
 import 'package:bloodlink/features/auth/domain/usecases/login.dart';
+import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';

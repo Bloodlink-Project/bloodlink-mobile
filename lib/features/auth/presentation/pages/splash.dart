@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +17,7 @@ class SplashScreen extends StatelessWidget {
         child: BlocListener<AuthBloc, AuthState>(
             listener: (context, state) {
               if (state is AuthLoadSuccess) {
-                context.push(Routes.home);
+                context.push(Routes.register);
               } else if (state is AuthLoadFailure) {
                 context.push(Routes.login);
               }

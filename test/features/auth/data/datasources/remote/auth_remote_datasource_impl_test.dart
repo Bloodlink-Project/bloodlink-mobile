@@ -32,7 +32,7 @@ void main() {
     test('should return LoginSuccessResponse when the call is successful',
         () async {
       when(mockHttpClient.post(any, any)).thenAnswer((_) async => HttpResponse(
-          statusCode: 201, body: fixture('auth/login_response.json')));
+          statusCode: 200, body: fixture('auth/login_response.json')));
 
       final result = await authRemoteDataSource.login(loginModel);
 
@@ -42,7 +42,7 @@ void main() {
     test('should throw AuthenticationException on invalid credentials',
         () async {
       when(mockHttpClient.post(any, any)).thenAnswer((_) async =>
-          HttpResponse(statusCode: 401, body: 'Invalid credentials'));
+          HttpResponse(statusCode: 403, body: 'Invalid credentials'));
 
       expect(() => authRemoteDataSource.login(loginModel),
           throwsA(isA<AuthenticationException>()));
@@ -68,8 +68,8 @@ void main() {
     });
 
     test('should throw AuthenticationException on email conflict', () async {
-      when(mockHttpClient.post(any, any)).thenAnswer((_) async =>
-          HttpResponse(statusCode: 409, body: 'Email already in use'));
+      when(mockHttpClient.post(any, any)).thenAnswer((_) async => HttpResponse(
+          statusCode: 400, body: '{detail: "Email already in use"}'));
 
       expect(() => authRemoteDataSource.register(registerModel),
           throwsA(isA<AuthenticationException>()));

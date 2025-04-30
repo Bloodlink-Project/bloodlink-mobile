@@ -39,7 +39,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
 
   @override
   Future<UserModel> getUser() {
-    final userJson = _sharedPreferences.getString(authCacheKey);
+    final userJson = _sharedPreferences.getString('$authCacheKey/user');
     if (userJson != null) {
       return Future.value(UserModel.fromJson(jsonDecode(userJson)));
     } else {

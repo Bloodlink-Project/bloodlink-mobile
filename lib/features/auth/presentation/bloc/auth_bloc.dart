@@ -33,9 +33,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       AuthLoadRequested event, Emitter<AuthState> emit) async {
     emit(const AuthLoadInProgress());
 
-    final user = await getCurrentUser(NoParams());
+    final result = await getCurrentUser(NoParams());
 
-    user.fold(
+    result.fold(
       (failure) => emit(AuthLoadFailure(failure.message)),
       (user) => emit(AuthLoadSuccess(user)),
     );
