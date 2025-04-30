@@ -29,8 +29,11 @@ class Input extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10.0),
-          child: Text(label),
+          padding: const EdgeInsets.symmetric(horizontal: 0),
+          child: Text(
+            label,
+            // style: TextStyle(color: Color(0xFFA8A5A5)),
+          ),
         ),
         const SizedBox(height: 5),
         TextFormField(

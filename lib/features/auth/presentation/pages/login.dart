@@ -39,8 +39,9 @@ class LoginPage extends StatelessWidget {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [Color(0xFFBBCAFF), Color(0xFFFFFFFF), Color(0xFFFFDAEF)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              stops: [0.0, 0.6, 1],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             ),
           ),
           child: SingleChildScrollView(
@@ -75,20 +76,14 @@ class LoginPage extends StatelessWidget {
                           children: [
                             // Logo
                             Image.asset(
-                              'assets/images/logo.png', // <-- replace with your image asset
+                              'assets/images/logo.png',
                               height: 30.h,
                               width: 30.w,
                             ),
                             SizedBox(width: 8.h),
-                            Text(
-                              'BloodLink',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineLarge
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                            ),
+                            Text('BloodLink',
+                                style:
+                                    Theme.of(context).textTheme.headlineLarge),
 
                             // Slogan
                             SizedBox(height: 8.h),
@@ -110,7 +105,7 @@ class LoginPage extends StatelessWidget {
                           top: 50.h,
                           right: -50,
                           child: Image.asset(
-                            'assets/images/auth/hotballoon.png', // <-- replace with your image asset
+                            'assets/images/auth/hotballoon.png',
                             height: 200.h,
                           ),
                         )
@@ -128,9 +123,10 @@ class LoginPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Welcome Back',
                         style: TextStyle(
+                          color: Theme.of(context).colorScheme.secondary,
                           fontSize: 24,
                           fontWeight: FontWeight.w500,
                         ),
@@ -139,8 +135,39 @@ class LoginPage extends StatelessWidget {
                       LoginForm(),
                     ],
                   ),
-                )
+                ),
                 //
+
+                // Link to registration page
+                SizedBox(height: 8.h),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Don\'t have an account?',
+                      textAlign: TextAlign.end,
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    SizedBox(
+                      width: 8.w,
+                    ),
+                    GestureDetector(
+                      onTap: () => context.push(Routes.register),
+                      child: Text(
+                        'Sign up',
+                        textAlign: TextAlign.end,
+                        style: TextStyle(
+                          color: Color(
+                            0xFFDD2804,
+                          ),
+                        ),
+                      ),
+                    )
+                  ],
+                ),
+
+                SizedBox(height: 12.h),
               ],
             ),
           ),

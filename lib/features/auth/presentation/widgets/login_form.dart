@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../core/presentation/routes/app_routes.dart';
 import '../../../../core/presentation/widgets/input.dart';
 import '../bloc/auth_bloc.dart';
 import 'gradient_button.dart';
@@ -83,37 +81,6 @@ class LoginForm extends StatelessWidget {
               },
             ),
           ),
-
-          // Link to registration page
-          SizedBox(height: 8.h),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                'Don\'t have an account?',
-                textAlign: TextAlign.end,
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              SizedBox(
-                width: 8.w,
-              ),
-              GestureDetector(
-                onTap: () => context.push(Routes.register),
-                child: Text(
-                  'Sign up',
-                  textAlign: TextAlign.end,
-                  style: TextStyle(
-                    color: Color(
-                      0xFFDD2804,
-                    ),
-                  ),
-                ),
-              )
-            ],
-          ),
-
-          SizedBox(height: 12.h),
         ],
       ),
     );

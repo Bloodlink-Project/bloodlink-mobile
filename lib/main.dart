@@ -34,17 +34,18 @@ class App extends StatelessWidget {
         designSize: const Size(360, 690),
         minTextAdapt: true,
         child: MaterialApp.router(
-          title: 'Products',
+          title: 'Bloodlink',
           theme: ThemeData(
             colorScheme: const ColorScheme(
               brightness: Brightness.light,
               primary: Color(0xFF0C8CE9),
-              secondary: Color(0xFF3E50F3),
+              // secondary: Color(0xFF3E50F3),
+              secondary: Color(0xFF151D48),
               surface: Color(0xFFFFFFFF),
               error: Color(0xFFB00020),
               onPrimary: Color(0xFFFFFFFF),
               onSecondary: Color(0xFFFFFFFF),
-              onSurface: Color(0xFF000000),
+              onSurface: Color(0xFF151D48),
               onError: Color(0xFFFFFFFF),
             ),
 
@@ -75,6 +76,11 @@ class App extends StatelessWidget {
               bodyLarge: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w400,
+              ),
+              headlineLarge: TextStyle(
+                fontSize: 32,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF151D48),
               ),
             ),
           ),

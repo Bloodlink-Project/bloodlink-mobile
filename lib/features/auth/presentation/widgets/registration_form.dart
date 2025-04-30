@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/presentation/widgets/button.dart';
 import '../../../../core/presentation/widgets/input.dart';
 import '../bloc/auth_bloc.dart';
+import 'gradient_button.dart';
 
 class RegisterForm extends StatelessWidget {
   RegisterForm({
@@ -25,43 +26,48 @@ class RegisterForm extends StatelessWidget {
         children: [
           Input(
             label: 'First Name',
+            hint: 'Please enter your first name',
             controller: _firstNameController,
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'First Name';
+                return 'First name is required';
               }
               return null;
             },
           ),
+          SizedBox(height: 12.h),
           Input(
             label: 'Last Name',
+            hint: 'Please enter your last name',
             controller: _lastNameController,
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Last Name';
+                return 'Last name is required';
               }
               return null;
             },
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 12.h),
           Input(
             label: 'Email',
+            hint: 'Please enter your email',
             controller: _emailController,
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Email';
+                return 'Email is required';
               }
               return null;
             },
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 12.h),
           Input(
             label: 'Password',
+            hint: 'Please enter your password',
             controller: _passwordController,
             isPassword: true,
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Password';
+                return 'Password is required';
               }
               return null;
             },
@@ -69,6 +75,7 @@ class RegisterForm extends StatelessWidget {
           const SizedBox(height: 10),
 
           //
+          SizedBox(height: 24.h),
           SizedBox(
             width: double.infinity,
             child: BlocBuilder<AuthBloc, AuthState>(
@@ -77,8 +84,8 @@ class RegisterForm extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 }
 
-                return Button(
-                  text: 'Register',
+                return GradientButton(
+                  text: 'Sign Up',
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
                       _register(context);
@@ -87,7 +94,7 @@ class RegisterForm extends StatelessWidget {
                 );
               },
             ),
-          )
+          ),
         ],
       ),
     );
