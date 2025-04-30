@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../core/presentation/widgets/button.dart';
+import '../../../../core/presentation/routes/app_routes.dart';
 import '../../../../core/presentation/widgets/input.dart';
 import '../bloc/auth_bloc.dart';
+import 'gradient_button.dart';
 
 class LoginForm extends StatelessWidget {
   LoginForm({
@@ -25,27 +28,41 @@ class LoginForm extends StatelessWidget {
           Input(
             label: 'Email',
             controller: _emailController,
+            hint: 'Please enter your email',
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Email';
+                return 'Email is required';
               }
               return null;
             },
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 14.h),
           Input(
             label: 'Password',
             controller: _passwordController,
+            hint: 'Please enter your password',
             isPassword: true,
             validator: (value) {
               if (value == null || value.isEmpty) {
-                return 'Password';
+                return 'Password is required';
               }
               return null;
             },
           ),
-          const SizedBox(height: 10),
 
+          //
+          SizedBox(height: 8.h),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Text(
+              'Forgot Password?',
+              textAlign: TextAlign.end,
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+
+          //
+          SizedBox(height: 32.h),
           //
           SizedBox(
             width: double.infinity,
@@ -55,7 +72,7 @@ class LoginForm extends StatelessWidget {
                   return const Center(child: CircularProgressIndicator());
                 }
 
-                return Button(
+                return GradientButton(
                   text: 'Login',
                   onPressed: () {
                     if (_formKey.currentState!.validate()) {
@@ -65,6 +82,35 @@ class LoginForm extends StatelessWidget {
                 );
               },
             ),
+          ),
+
+          // Link to registration page
+          SizedBox(height: 8.h),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                'Don\'t have an account?',
+                textAlign: TextAlign.end,
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              SizedBox(
+                width: 8.w,
+              ),
+              GestureDetector(
+                onTap: () => context.push(Routes.register),
+                child: Text(
+                  'Sign up',
+                  textAlign: TextAlign.end,
+                  style: TextStyle(
+                    color: Color(
+                      0xFFDD2804,
+                    ),
+                  ),
+                ),
+              )
+            ],
           )
         ],
       ),

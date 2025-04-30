@@ -28,29 +28,30 @@ final router = GoRouter(
 
     // Home Route
     //
-    GoRoute(path: Routes.home, builder: (context, state) => const SplashScreen()
-        // builder: (context, state) => Scaffold(
-        //   body: Flex(direction: Axis.vertical, children: [
-        //     Expanded(
-        //       child: Row(children: [
-        //         Text('Home'),
-        //         Button(
-        //           text: 'Login',
-        //           onPressed: () => context.push(Routes.login),
-        //         ),
-        //         Button(
-        //           text: 'Register',
-        //           onPressed: () => context.push(Routes.register),
-        //         ),
-        //       ]),
-        //     ),
-        //     Expanded(
-        //       child: Center(
-        //         child: Text('Bottom Navigation Bar'),
-        //       ),
-        //     ),
-        //   ]),
-        // ),
-        ),
+    GoRoute(
+      path: Routes.home,
+      builder: (context, state) => Scaffold(
+        body: Flex(direction: Axis.vertical, children: [
+          Expanded(
+            child: Row(children: [
+              Text('Home'),
+              Button(
+                text: 'Login',
+                onPressed: () => context.push(Routes.login),
+              ),
+              Button(
+                text: 'Register',
+                onPressed: () => context.push(Routes.register),
+              ),
+            ]),
+          ),
+          Expanded(
+            child: Center(
+              child: Text('Bottom Navigation Bar'),
+            ),
+          ),
+        ]),
+      ),
+    ),
   ],
 );

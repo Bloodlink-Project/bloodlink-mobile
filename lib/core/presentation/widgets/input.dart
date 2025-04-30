@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Input extends StatelessWidget {
   const Input({
@@ -42,14 +43,22 @@ class Input extends StatelessWidget {
           decoration: InputDecoration(
             border: const OutlineInputBorder(
               borderRadius: BorderRadius.all(Radius.circular(10)),
-              borderSide: BorderSide.none,
+              borderSide: BorderSide(
+                color: Color(0xFFD9D9D9),
+              ),
+            ),
+            enabledBorder: const OutlineInputBorder(
+              borderRadius: BorderRadius.all(Radius.circular(10)),
+              borderSide: BorderSide(
+                color: Color(0xFFD9D9D9),
+              ),
             ),
             hintText: hint,
-            hintStyle: const TextStyle(color: Colors.grey),
-            fillColor: Colors.grey[200],
+            hintStyle: TextStyle(color: Colors.grey, fontSize: 14.sp),
+            fillColor: Colors.white,
             filled: true,
             contentPadding: EdgeInsets.symmetric(
-                vertical: isMultiline ? 10 : 2, horizontal: 10),
+                vertical: isMultiline ? 10.h : 2.h, horizontal: 10.w),
             focusColor: Theme.of(context).colorScheme.primary,
             labelStyle: const TextStyle(color: Colors.grey),
             floatingLabelBehavior: FloatingLabelBehavior.never,
