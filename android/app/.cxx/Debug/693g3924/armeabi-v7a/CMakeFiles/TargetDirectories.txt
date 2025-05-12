@@ -1,0 +1,2 @@
+D:/Users/betty/Documents/AAU/5th year/Final Year Project/bloodlink-mobile/android/app/.cxx/Debug/693g3924/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/Users/betty/Documents/AAU/5th year/Final Year Project/bloodlink-mobile/android/app/.cxx/Debug/693g3924/armeabi-v7a/CMakeFiles/rebuild_cache.dir
