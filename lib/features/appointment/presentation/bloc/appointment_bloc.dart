@@ -1,0 +1,94 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/usecase.dart';
+import '../../domain/domain.dart';
+
+import 'appointment_event.dart';
+import 'appointment_state.dart';
+
+export 'appointment_event.dart';
+export 'appointment_state.dart';
+
+class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
+  final GetAppointmentById getAppointment;
+  final GetAppointments getAllAppointments;
+  final CreateAppointment createAppointment;
+  final UpdateAppointment updateAppointment;
+  final DeleteAppointment deleteAppointment;
+
+  AppointmentBloc({
+    required this.getAppointment,
+    required this.getAllAppointments,
+    required this.createAppointment,
+    required this.updateAppointment,
+    required this.deleteAppointment,
+  }) : super(AppointmentInitialState()) {
+    on<GetSingleAppointmentEvent>(_getAppointment);
+    on<LoadAllAppointmentsEvent>(_getAllAppointments);
+    on<AddAppointmentEvent>(_addAppointment);
+    on<UpdateAppointmentEvent>(_updateAppointment);
+    on<DeleteAppointmentEvent>(_deleteAppointment);
+  }
+
+  Future<void> _getAppointment(
+      GetSingleAppointmentEvent event, Emitter<AppointmentState> emit) async {
+    emit(AppointmentLoadingState());
+
+    final result = await getAppointment(GetAppointmentParams(event.id));
+
+    result.fold(
+      (failure) => emit(AppointmentErrorState(failure.toString())),
+      (appointment) => emit(SingleAppointmentLoadedState(appointment)),
+    );
+  }
+
+  Future<void> _getAllAppointments(
+      LoadAllAppointmentsEvent event, Emitter<AppointmentState> emit) async {
+    emit(AppointmentLoadingState());
+
+    final result = await getAllAppointments(NoParams());
+
+    result.fold(
+      (failure) => emit(AppointmentErrorState(failure.toString())),
+      (appointments) => emit(AllAppointmentsLoadedState(appointments)),
+    );
+  }
+
+  Future<void> _addAppointment(
+      AddAppointmentEvent event, Emitter<AppointmentState> emit) async {
+    emit(AppointmentLoadingState());
+
+    final result =
+        await createAppointment(CreateAppointmentParams(event.appointment));
+
+    result.fold(
+      (failure) => emit(AppointmentErrorState(failure.toString())),
+      (appointment) => emit(AppointmentAddedState(appointment)),
+    );
+  }
+
+  Future<void> _updateAppointment(
+      UpdateAppointmentEvent event, Emitter<AppointmentState> emit) async {
+    emit(AppointmentLoadingState());
+
+    final result =
+        await updateAppointment(UpdateAppointmentParams(event.appointment));
+
+    result.fold(
+      (failure) => emit(AppointmentErrorState(failure.toString())),
+      (appointment) => emit(AppointmentUpdatedState(appointment)),
+    );
+  }
+
+  Future<void> _deleteAppointment(
+      DeleteAppointmentEvent event, Emitter<AppointmentState> emit) async {
+    emit(AppointmentLoadingState());
+
+    final result = await deleteAppointment(DeleteAppointmentParams(event.id));
+
+    result.fold(
+      (failure) => emit(AppointmentErrorState(failure.toString())),
+      (_) => emit(AppointmentDeletedState(event.id)),
+    );
+  }
+}
