@@ -5,6 +5,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/network/http.dart';
 import 'core/network/network_info.dart';
+import 'features/appointment/data/data.dart';
+import 'features/appointment/domain/domain.dart';
+import 'features/appointment/presentation/bloc/appointment_bloc.dart';
 import 'features/auth/data/data.dart';
 import 'features/auth/domain/domain.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
@@ -40,6 +43,41 @@ Future<void> init() async {
       () => AuthLocalDataSourceImpl(sharedPreferences: serviceLocator()));
   serviceLocator.registerLazySingleton<AuthRemoteDataSource>(
       () => AuthRemoteDataSourceImpl(client: serviceLocator()));
+
+  //! Feature_#2 (Appointment) -----------------------------------------------------
+  // Bloc
+  serviceLocator.registerFactory(() => AppointmentBloc(
+        getAppointment: serviceLocator<GetAppointmentById>(),
+        getAllAppointments: serviceLocator<GetAppointments>(),
+        createAppointment: serviceLocator<CreateAppointment>(),
+        updateAppointment: serviceLocator<UpdateAppointment>(),
+        deleteAppointment: serviceLocator<DeleteAppointment>(),
+      ));
+
+  // Use cases
+  serviceLocator
+      .registerLazySingleton(() => GetAppointmentById(serviceLocator()));
+  serviceLocator.registerLazySingleton(() => GetAppointments(serviceLocator()));
+  serviceLocator
+      .registerLazySingleton(() => CreateAppointment(serviceLocator()));
+  serviceLocator
+      .registerLazySingleton(() => UpdateAppointment(serviceLocator()));
+  serviceLocator
+      .registerLazySingleton(() => DeleteAppointment(serviceLocator()));
+
+  // Repository
+  serviceLocator.registerLazySingleton<AppointmentRepository>(() =>
+      AppointmentRepositoryImpl(
+          client: serviceLocator(),
+          remoteDataSource: serviceLocator(),
+          localDataSource: serviceLocator(),
+          networkInfo: serviceLocator()));
+
+  // Data
+  serviceLocator.registerLazySingleton<AppointmentLocalDatasource>(() =>
+      AppointmentLocalDatasourceImpl(sharedPreferences: serviceLocator()));
+  serviceLocator.registerLazySingleton<AppointmentRemoteDatasource>(
+      () => AppointmentRemoteDatasourceImpl(client: serviceLocator()));
 
   //! Core ---------------------------------------------------------------------
   serviceLocator.registerLazySingleton<NetworkInfo>(
