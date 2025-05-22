@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'bloc_observer.dart';
 import 'core/presentation/routes/router.dart';
+import 'features/appointment/presentation/bloc/appointment_bloc.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'injection_container.dart' as di;
 
@@ -28,6 +29,10 @@ class App extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               di.serviceLocator<AuthBloc>()..add(const AuthLoadRequested()),
+        ),
+        // AppointmentBloc
+        BlocProvider(
+          create: (context) => di.serviceLocator<AppointmentBloc>(),
         ),
       ],
       child: ScreenUtilInit(

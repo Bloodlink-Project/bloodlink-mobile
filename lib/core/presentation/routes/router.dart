@@ -1,7 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../features/appointment/domain/domain.dart';
+import '../../../features/appointment/presentation/bloc/appointment_bloc.dart';
+import '../../../features/appointment/presentation/pages/appointment_detail.dart';
+import '../../../features/appointment/presentation/pages/appointment_form.dart';
+import '../../../features/appointment/presentation/pages/appointment_list.dart';
 import '../../../features/auth/presentation/presentation.dart';
+import '../../../injection_container.dart';
 import '../widgets/button.dart';
 import 'app_routes.dart';
 
@@ -43,6 +50,10 @@ final router = GoRouter(
                 text: 'Register',
                 onPressed: () => context.push(Routes.register),
               ),
+              Button(
+                text: 'Appointment',
+                onPressed: () => context.push(Routes.appointments),
+              )
             ]),
           ),
           Expanded(
@@ -52,6 +63,25 @@ final router = GoRouter(
           ),
         ]),
       ),
+    ),
+
+    // Appointment Routes
+    GoRoute(
+      path: Routes.appointments,
+      builder: (context, state) => const AppointmentScreen(),
+    ),
+
+    GoRoute(
+      path: Routes.appointmentCreate,
+      builder: (context, state) => const AppointmentFormScreen(),
+    ),
+
+    GoRoute(
+      path: Routes.appointmentDetails,
+      builder: (context, state) {
+        final id = state.extra ?? state.pathParameters['id'];
+        return AppointmentDetailScreen(id: id?.toString() ?? '');
+      },
     ),
   ],
 );

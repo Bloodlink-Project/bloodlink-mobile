@@ -1,0 +1,276 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/presentation/routes/app_routes.dart';
+import '../../../../core/presentation/widgets/snackbar.dart';
+import '../../../auth/presentation/widgets/gradient_button.dart';
+import '../bloc/appointment_bloc.dart';
+import '../bloc/appointment_event.dart';
+import '../bloc/appointment_state.dart';
+import '../../domain/entities/appointment.dart';
+import '../widgets/text_field.dart';
+
+class AppointmentFormScreen extends StatefulWidget {
+  final Appointment? appointment;
+
+  const AppointmentFormScreen({super.key, this.appointment});
+
+  @override
+  _AppointmentFormScreenState createState() => _AppointmentFormScreenState();
+}
+
+class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
+  final _formKey = GlobalKey<FormState>();
+  late TextEditingController _notesController;
+  late TextEditingController _donorIdController;
+  late DateTime _selectedDate;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedDate = widget.appointment?.scheduledDate ?? DateTime.now();
+    _notesController = TextEditingController(text: widget.appointment?.notes);
+    _donorIdController =
+        TextEditingController(text: widget.appointment?.donorId);
+  }
+
+  @override
+  void dispose() {
+    _notesController.dispose();
+    _donorIdController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate,
+      firstDate: DateTime.now(),
+      lastDate: DateTime(2100),
+    );
+    if (picked != null && picked != _selectedDate) {
+      setState(() {
+        _selectedDate = picked;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<AppointmentBloc, AppointmentState>(
+      listener: (context, state) {
+        if (state is AppointmentAddedState ||
+            state is AppointmentUpdatedState) {
+          Navigator.pop(context);
+          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+        } else if (state is AllAppointmentsLoadedState) {
+          context.go(Routes.appointments);
+          showInfo(context, 'Scheduled appointments loaded successfully');
+        } else if (state is AppointmentErrorState) {
+          showError(context, state.message);
+        }
+      },
+      child: Scaffold(
+        body: Container(
+          height: 690.h,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFFE0E5FB), Color(0xFFFFFFFF), Color(0xFFFFDAEF)],
+              stops: [0.0, 0.6, 1],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
+          ),
+          child: SafeArea(
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 16.h),
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          IconButton(
+                            icon: const Icon(Icons.arrow_back),
+                            onPressed: () => Navigator.pop(context),
+                          ),
+                          Text(
+                            'Appointment Form',
+                            style: TextStyle(
+                              fontSize: 24.sp,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
+                        ],
+                      ),
+                      SizedBox(height: 16.h),
+                      Row(
+                        children: [
+                          Text(
+                            'Already Fill the Appointment Form?',
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              color: Colors.grey.shade700,
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.pushNamed(context, '/appointments');
+                            },
+                            child: Text(
+                              'Click Here',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                      SizedBox(height: 24.h),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Full Name',
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w500,
+                              )),
+                          SizedBox(height: 8.h),
+                          BuildTextField(
+                            controller: _donorIdController,
+                            label: 'Enter your full name',
+                            validator: (value) => value == null || value.isEmpty
+                                ? 'Please enter a donor ID'
+                                : null,
+                          )
+                        ],
+                      ),
+                      SizedBox(height: 16.h),
+                      Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Additional Notes',
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w500,
+                                )),
+                            SizedBox(height: 8.h),
+                            BuildTextField(
+                              controller: _notesController,
+                              label: 'Notes',
+                              maxLines: 3,
+                              validator: (value) =>
+                                  value == null || value.isEmpty
+                                      ? 'Please enter any notes'
+                                      : null,
+                            ),
+                          ]),
+                      SizedBox(height: 16.h),
+                      Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Scheduled Date',
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.w500,
+                                )),
+                            SizedBox(height: 8.h),
+                            GestureDetector(
+                              onTap: () => _selectDate(context),
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16.w, vertical: 16.h),
+                                decoration: BoxDecoration(
+                                  border:
+                                      Border.all(color: Colors.grey.shade400),
+                                  borderRadius: BorderRadius.circular(12.r),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      _selectedDate == null
+                                          ? 'Birth of date'
+                                          : _selectedDate
+                                              .toString()
+                                              .substring(0, 10),
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        color: _selectedDate == null
+                                            ? Colors.grey
+                                            : Colors.black,
+                                      ),
+                                    ),
+                                    Icon(Icons.calendar_today,
+                                        size: 20.sp,
+                                        color: Theme.of(context)
+                                            .colorScheme
+                                            .primary),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ]),
+                      SizedBox(height: 32.h),
+                      BlocListener<AppointmentBloc, AppointmentState>(
+                        listener: (context, state) {
+                          if (state is AppointmentAddedState ||
+                              state is AppointmentUpdatedState) {
+                            Navigator.pop(context);
+                            context
+                                .read<AppointmentBloc>()
+                                .add(LoadAllAppointmentsEvent());
+                          } else if (state is AppointmentErrorState) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content: Text('Error: ${state.message}')),
+                            );
+                          }
+                        },
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: GradientButton(
+                            onPressed: () {
+                              if (_formKey.currentState!.validate()) {
+                                final appointment = Appointment(
+                                  id: widget.appointment?.id ??
+                                      DateTime.now().toString(),
+                                  scheduledDate: _selectedDate,
+                                  donorId: _donorIdController.text,
+                                  notes: _notesController.text,
+                                );
+                                if (widget.appointment == null) {
+                                  context.read<AppointmentBloc>().add(
+                                      AddAppointmentEvent(
+                                          appointment: appointment));
+                                } else {
+                                  context.read<AppointmentBloc>().add(
+                                      UpdateAppointmentEvent(
+                                          appointment: appointment));
+                                }
+                              }
+                            },
+                            text: 'Book Appointment',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
