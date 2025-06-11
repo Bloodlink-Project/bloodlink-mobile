@@ -16,9 +16,13 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppointmentModel {
   String get id;
+  @JsonKey(name: 'donor_id')
   String get donorId;
-  DateTime get scheduledDate;
-  String get notes;
+  @JsonKey(name: 'collection_center_id')
+  String get collectionCenterId;
+  @JsonKey(name: 'scheduled_time')
+  DateTime get scheduledTime;
+  String? get notes;
 
   /// Create a copy of AppointmentModel
   /// with the given fields replaced by the non-null parameter values.
@@ -38,19 +42,21 @@ mixin _$AppointmentModel {
             other is AppointmentModel &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.donorId, donorId) || other.donorId == donorId) &&
-            (identical(other.scheduledDate, scheduledDate) ||
-                other.scheduledDate == scheduledDate) &&
+            (identical(other.collectionCenterId, collectionCenterId) ||
+                other.collectionCenterId == collectionCenterId) &&
+            (identical(other.scheduledTime, scheduledTime) ||
+                other.scheduledTime == scheduledTime) &&
             (identical(other.notes, notes) || other.notes == notes));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, donorId, scheduledDate, notes);
+  int get hashCode => Object.hash(
+      runtimeType, id, donorId, collectionCenterId, scheduledTime, notes);
 
   @override
   String toString() {
-    return 'AppointmentModel(id: $id, donorId: $donorId, scheduledDate: $scheduledDate, notes: $notes)';
+    return 'AppointmentModel(id: $id, donorId: $donorId, collectionCenterId: $collectionCenterId, scheduledTime: $scheduledTime, notes: $notes)';
   }
 }
 
@@ -60,7 +66,12 @@ abstract mixin class $AppointmentModelCopyWith<$Res> {
           AppointmentModel value, $Res Function(AppointmentModel) _then) =
       _$AppointmentModelCopyWithImpl;
   @useResult
-  $Res call({String id, String donorId, DateTime scheduledDate, String notes});
+  $Res call(
+      {String id,
+      @JsonKey(name: 'donor_id') String donorId,
+      @JsonKey(name: 'collection_center_id') String collectionCenterId,
+      @JsonKey(name: 'scheduled_time') DateTime scheduledTime,
+      String? notes});
 }
 
 /// @nodoc
@@ -78,8 +89,9 @@ class _$AppointmentModelCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? donorId = null,
-    Object? scheduledDate = null,
-    Object? notes = null,
+    Object? collectionCenterId = null,
+    Object? scheduledTime = null,
+    Object? notes = freezed,
   }) {
     return _then(_self.copyWith(
       id: null == id
@@ -90,14 +102,18 @@ class _$AppointmentModelCopyWithImpl<$Res>
           ? _self.donorId
           : donorId // ignore: cast_nullable_to_non_nullable
               as String,
-      scheduledDate: null == scheduledDate
-          ? _self.scheduledDate
-          : scheduledDate // ignore: cast_nullable_to_non_nullable
+      collectionCenterId: null == collectionCenterId
+          ? _self.collectionCenterId
+          : collectionCenterId // ignore: cast_nullable_to_non_nullable
+              as String,
+      scheduledTime: null == scheduledTime
+          ? _self.scheduledTime
+          : scheduledTime // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      notes: null == notes
+      notes: freezed == notes
           ? _self.notes
           : notes // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }
@@ -107,9 +123,10 @@ class _$AppointmentModelCopyWithImpl<$Res>
 class _AppointmentModel extends AppointmentModel {
   const _AppointmentModel(
       {required this.id,
-      required this.donorId,
-      required this.scheduledDate,
-      this.notes = ''})
+      @JsonKey(name: 'donor_id') required this.donorId,
+      @JsonKey(name: 'collection_center_id') required this.collectionCenterId,
+      @JsonKey(name: 'scheduled_time') required this.scheduledTime,
+      this.notes})
       : super._();
   factory _AppointmentModel.fromJson(Map<String, dynamic> json) =>
       _$AppointmentModelFromJson(json);
@@ -117,12 +134,16 @@ class _AppointmentModel extends AppointmentModel {
   @override
   final String id;
   @override
+  @JsonKey(name: 'donor_id')
   final String donorId;
   @override
-  final DateTime scheduledDate;
+  @JsonKey(name: 'collection_center_id')
+  final String collectionCenterId;
   @override
-  @JsonKey()
-  final String notes;
+  @JsonKey(name: 'scheduled_time')
+  final DateTime scheduledTime;
+  @override
+  final String? notes;
 
   /// Create a copy of AppointmentModel
   /// with the given fields replaced by the non-null parameter values.
@@ -146,19 +167,21 @@ class _AppointmentModel extends AppointmentModel {
             other is _AppointmentModel &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.donorId, donorId) || other.donorId == donorId) &&
-            (identical(other.scheduledDate, scheduledDate) ||
-                other.scheduledDate == scheduledDate) &&
+            (identical(other.collectionCenterId, collectionCenterId) ||
+                other.collectionCenterId == collectionCenterId) &&
+            (identical(other.scheduledTime, scheduledTime) ||
+                other.scheduledTime == scheduledTime) &&
             (identical(other.notes, notes) || other.notes == notes));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, donorId, scheduledDate, notes);
+  int get hashCode => Object.hash(
+      runtimeType, id, donorId, collectionCenterId, scheduledTime, notes);
 
   @override
   String toString() {
-    return 'AppointmentModel(id: $id, donorId: $donorId, scheduledDate: $scheduledDate, notes: $notes)';
+    return 'AppointmentModel(id: $id, donorId: $donorId, collectionCenterId: $collectionCenterId, scheduledTime: $scheduledTime, notes: $notes)';
   }
 }
 
@@ -170,7 +193,12 @@ abstract mixin class _$AppointmentModelCopyWith<$Res>
       __$AppointmentModelCopyWithImpl;
   @override
   @useResult
-  $Res call({String id, String donorId, DateTime scheduledDate, String notes});
+  $Res call(
+      {String id,
+      @JsonKey(name: 'donor_id') String donorId,
+      @JsonKey(name: 'collection_center_id') String collectionCenterId,
+      @JsonKey(name: 'scheduled_time') DateTime scheduledTime,
+      String? notes});
 }
 
 /// @nodoc
@@ -188,8 +216,9 @@ class __$AppointmentModelCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? donorId = null,
-    Object? scheduledDate = null,
-    Object? notes = null,
+    Object? collectionCenterId = null,
+    Object? scheduledTime = null,
+    Object? notes = freezed,
   }) {
     return _then(_AppointmentModel(
       id: null == id
@@ -200,14 +229,18 @@ class __$AppointmentModelCopyWithImpl<$Res>
           ? _self.donorId
           : donorId // ignore: cast_nullable_to_non_nullable
               as String,
-      scheduledDate: null == scheduledDate
-          ? _self.scheduledDate
-          : scheduledDate // ignore: cast_nullable_to_non_nullable
+      collectionCenterId: null == collectionCenterId
+          ? _self.collectionCenterId
+          : collectionCenterId // ignore: cast_nullable_to_non_nullable
+              as String,
+      scheduledTime: null == scheduledTime
+          ? _self.scheduledTime
+          : scheduledTime // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      notes: null == notes
+      notes: freezed == notes
           ? _self.notes
           : notes // ignore: cast_nullable_to_non_nullable
-              as String,
+              as String?,
     ));
   }
 }

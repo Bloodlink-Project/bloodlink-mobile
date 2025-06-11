@@ -12,17 +12,21 @@ class AppointmentRemoteDatasourceImpl extends AppointmentRemoteDatasource {
   final String _baseUrl;
 
   AppointmentRemoteDatasourceImpl({required this.client})
-      : _baseUrl = '$apiBaseUrl/appointments';
+      : _baseUrl = '$apiBaseUrl/appointment';
 
   @override
   Future<List<AppointmentModel>> getAppointments() async {
-    log('Attempting to fetch appointments from $_baseUrl');
-    final response = await client.get(_baseUrl);
+    final response = await client.get('$_baseUrl/get_all_appointments');
 
     if (response.statusCode == 200) {
-      return (jsonDecode(response.body) as List)
-          .map((e) => AppointmentModel.fromJson(e))
-          .toList();
+      final decoded = jsonDecode(response.body);
+
+      final rawList = decoded['items'];
+      if (rawList == null || rawList is! List) {
+        throw Exception('Expected a list but got: $rawList');
+      }
+
+      return rawList.map((e) => AppointmentModel.fromJson(e)).toList();
     } else {
       throw ServerException(message: response.body);
     }
@@ -30,8 +34,8 @@ class AppointmentRemoteDatasourceImpl extends AppointmentRemoteDatasource {
 
   @override
   Future<AppointmentModel> getAppointmentById(String id) async {
-    final response = await client.get('$_baseUrl/$id');
-
+    final response = await client.get('$_baseUrl/get_appointment/$id');
+    print('Response status: ${response.statusCode}, body: ${response.body}');
     if (response.statusCode == 200) {
       return AppointmentModel.fromJson(jsonDecode(response.body));
     } else {
@@ -42,8 +46,8 @@ class AppointmentRemoteDatasourceImpl extends AppointmentRemoteDatasource {
   @override
   Future<AppointmentModel> updateAppointment(
       AppointmentModel appointment) async {
-    final response = await client.put(
-      '$_baseUrl/${appointment.id}',
+    final response = await client.patch(
+      '$_baseUrl/update_appointment/${appointment.id}',
       appointment.toJson(),
     );
 
@@ -56,7 +60,7 @@ class AppointmentRemoteDatasourceImpl extends AppointmentRemoteDatasource {
 
   @override
   Future<void> deleteAppointment(String id) async {
-    final response = await client.delete('$_baseUrl/$id');
+    final response = await client.delete('$_baseUrl/delete_appointment/$id');
 
     if (response.statusCode != 200) {
       throw ServerException(message: response.body);

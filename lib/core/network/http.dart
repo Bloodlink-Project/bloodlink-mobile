@@ -4,7 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
 
-enum HttpMethod { post, put }
+enum HttpMethod { post, put, patch, get, delete }
 
 class UploadFile extends Equatable {
   final String key;
@@ -77,6 +77,19 @@ class HttpClient {
 
   Future<HttpResponse> put(String url, Map<String, dynamic> body) async {
     final response = await client.put(
+      Uri.parse(url),
+      body: jsonEncode(body),
+      headers: _defaultHeaders,
+    );
+
+    return HttpResponse(
+      statusCode: response.statusCode,
+      body: response.body,
+    );
+  }
+
+  Future<HttpResponse> patch(String url, Map<String, dynamic> body) async {
+    final response = await client.patch(
       Uri.parse(url),
       body: jsonEncode(body),
       headers: _defaultHeaders,

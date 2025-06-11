@@ -28,8 +28,9 @@ class AppointmentRepositoryImpl implements AppointmentRepository {
     try {
       final appointmentModels = await remoteDataSource.getAppointments();
       final appointments = appointmentModels
-          .map<Appointment>((model) => model as Appointment)
+          .map<Appointment>((model) => model.toEntity())
           .toList();
+
       return Right(appointments);
     } on ServerException {
       return Left(ServerFailure('Server failure'));

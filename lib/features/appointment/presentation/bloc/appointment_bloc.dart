@@ -35,7 +35,6 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     emit(AppointmentLoadingState());
 
     final result = await getAppointment(GetAppointmentParams(event.id));
-
     result.fold(
       (failure) => emit(AppointmentErrorState(failure.toString())),
       (appointment) => emit(SingleAppointmentLoadedState(appointment)),

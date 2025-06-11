@@ -9,9 +9,10 @@ part 'appointment_model.g.dart';
 abstract class AppointmentModel with _$AppointmentModel {
   const factory AppointmentModel({
     required String id,
-    required String donorId,
-    required DateTime scheduledDate,
-    @Default('') String notes,
+    @JsonKey(name: 'donor_id') required String donorId,
+    @JsonKey(name: 'collection_center_id') required String collectionCenterId,
+    @JsonKey(name: 'scheduled_time') required DateTime scheduledTime,
+    String? notes,
   }) = _AppointmentModel;
 
   const AppointmentModel._();
@@ -19,12 +20,13 @@ abstract class AppointmentModel with _$AppointmentModel {
   factory AppointmentModel.fromJson(Map<String, dynamic> json) =>
       _$AppointmentModelFromJson(json);
 
-  toEntity() {
+  Appointment toEntity() {
     return Appointment(
       id: id,
       donorId: donorId,
-      scheduledDate: scheduledDate,
-      notes: notes,
+      collectionCenterId: collectionCenterId,
+      scheduledTime: scheduledTime,
+      notes: notes ?? '',
     );
   }
 
@@ -32,8 +34,9 @@ abstract class AppointmentModel with _$AppointmentModel {
     return AppointmentModel(
       id: appointment.id,
       donorId: appointment.donorId,
-      scheduledDate: appointment.scheduledDate,
-      notes: appointment.notes,
+      collectionCenterId: appointment.collectionCenterId,
+      scheduledTime: appointment.scheduledTime,
+      notes: appointment.notes!.isEmpty ? null : appointment.notes,
     );
   }
 }

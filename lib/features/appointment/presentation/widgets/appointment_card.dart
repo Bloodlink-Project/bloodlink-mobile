@@ -23,13 +23,13 @@ class AppointmentCard extends StatelessWidget {
       child: InkWell(
         borderRadius: BorderRadius.circular(12.0),
         onTap: () {
-          context
-              .read<AppointmentBloc>()
-              .add(GetSingleAppointmentEvent(appointment.id as String));
           Navigator.push(
             context,
             MaterialPageRoute(
-              builder: (_) => AppointmentDetailScreen(id: appointment.id),
+              builder: (context) => BlocProvider.value(
+                value: context.read<AppointmentBloc>(),
+                child: AppointmentDetailScreen(id: appointment.id),
+              ),
             ),
           );
         },
@@ -88,7 +88,7 @@ class AppointmentCard extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     DateFormat('MMM dd, yyyy - hh:mm a')
-                        .format(appointment.scheduledDate),
+                        .format(appointment.scheduledTime),
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: Theme.of(context)
                               .colorScheme
