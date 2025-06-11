@@ -2,13 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../core/presentation/routes/app_routes.dart';
 import '../../../../core/presentation/widgets/snackbar.dart';
 import '../../../auth/presentation/widgets/gradient_button.dart';
-import '../bloc/appointment_bloc.dart';
-import '../bloc/appointment_event.dart';
-import '../bloc/appointment_state.dart';
 import '../../domain/entities/appointment.dart';
+import '../bloc/appointment_bloc.dart';
 import '../widgets/text_field.dart';
 
 class AppointmentFormScreen extends StatefulWidget {
@@ -24,21 +23,25 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _notesController;
   late TextEditingController _donorIdController;
-  late DateTime _selectedDate;
+  late TextEditingController _collectionCenterIdController;
+  late DateTime? _selectedDate;
 
   @override
   void initState() {
     super.initState();
-    _selectedDate = widget.appointment?.scheduledDate ?? DateTime.now();
+    _selectedDate = widget.appointment?.scheduledTime;
     _notesController = TextEditingController(text: widget.appointment?.notes);
     _donorIdController =
         TextEditingController(text: widget.appointment?.donorId);
+    _collectionCenterIdController =
+        TextEditingController(text: widget.appointment?.collectionCenterId);
   }
 
   @override
   void dispose() {
     _notesController.dispose();
     _donorIdController.dispose();
+    _collectionCenterIdController.dispose();
     super.dispose();
   }
 
@@ -60,15 +63,23 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
   Widget build(BuildContext context) {
     return BlocListener<AppointmentBloc, AppointmentState>(
       listener: (context, state) {
-        if (state is AppointmentAddedState ||
-            state is AppointmentUpdatedState) {
-          Navigator.pop(context);
-          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
-        } else if (state is AllAppointmentsLoadedState) {
+        if (state is AllAppointmentsLoadedState) {
           context.go(Routes.appointments);
-          showInfo(context, 'Scheduled appointments loaded successfully');
+          // showInfo(context, 'Scheduled appointments loaded successfully');
         } else if (state is AppointmentErrorState) {
           showError(context, state.message);
+        } else if (state is AppointmentDeletedState) {
+          showInfo(context, 'Appointment deleted successfully');
+          Navigator.pop(context);
+          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+        } else if (state is AppointmentAddedState) {
+          showSuccess(context, 'Appointment created successfully');
+          Navigator.pop(context);
+          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+        } else if (state is AppointmentUpdatedState) {
+          showSuccess(context, 'Appointment updated successfully');
+          Navigator.pop(context);
+          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
         }
       },
       child: Scaffold(
@@ -136,17 +147,17 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Full Name',
+                          Text('Donation Center',
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.w500,
                               )),
                           SizedBox(height: 8.h),
                           BuildTextField(
-                            controller: _donorIdController,
-                            label: 'Enter your full name',
+                            controller: _collectionCenterIdController,
+                            label: 'Select donation center',
                             validator: (value) => value == null || value.isEmpty
-                                ? 'Please enter a donor ID'
+                                ? 'Please select a donation center'
                                 : null,
                           )
                         ],
@@ -200,7 +211,7 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                                     Text(
                                       _selectedDate == null
                                           ? 'Birth of date'
-                                          : _selectedDate
+                                          : _selectedDate!
                                               .toString()
                                               .substring(0, 10),
                                       style: TextStyle(
@@ -244,9 +255,11 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                                 final appointment = Appointment(
                                   id: widget.appointment?.id ??
                                       DateTime.now().toString(),
-                                  scheduledDate: _selectedDate,
+                                  scheduledTime: _selectedDate!,
                                   donorId: _donorIdController.text,
                                   notes: _notesController.text,
+                                  collectionCenterId:
+                                      _collectionCenterIdController.text,
                                 );
                                 if (widget.appointment == null) {
                                   context.read<AppointmentBloc>().add(
@@ -259,7 +272,9 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                                 }
                               }
                             },
-                            text: 'Book Appointment',
+                            text: widget.appointment == null
+                                ? 'Schedule Appointment'
+                                : 'Update Appointment',
                           ),
                         ),
                       ),
