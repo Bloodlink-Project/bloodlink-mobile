@@ -74,20 +74,6 @@ class SplashScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-
-                //
-                ElevatedButton(
-                  onPressed: () {
-                    context.push(Routes.login);
-                  },
-                  child: const Text('Login'),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    context.push(Routes.register);
-                  },
-                  child: const Text('Register'),
-                ),
               ],
             )),
       ),

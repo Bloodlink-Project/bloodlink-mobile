@@ -1,15 +1,11 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../features/appointment/domain/domain.dart';
-import '../../../features/appointment/presentation/bloc/appointment_bloc.dart';
 import '../../../features/appointment/presentation/pages/appointment_detail.dart';
 import '../../../features/appointment/presentation/pages/appointment_form.dart';
 import '../../../features/appointment/presentation/pages/appointment_list.dart';
 import '../../../features/auth/presentation/presentation.dart';
-import '../../../injection_container.dart';
-import '../widgets/button.dart';
+import '../../../home.dart';
+
 import 'app_routes.dart';
 
 final router = GoRouter(
@@ -37,32 +33,57 @@ final router = GoRouter(
     //
     GoRoute(
       path: Routes.home,
-      builder: (context, state) => Scaffold(
-        body: Flex(direction: Axis.vertical, children: [
-          Expanded(
-            child: Row(children: [
-              Text('Home'),
-              Button(
-                text: 'Login',
-                onPressed: () => context.push(Routes.login),
-              ),
-              Button(
-                text: 'Register',
-                onPressed: () => context.push(Routes.register),
-              ),
-              Button(
-                text: 'Appointment',
-                onPressed: () => context.push(Routes.appointments),
-              )
-            ]),
-          ),
-          Expanded(
-            child: Center(
-              child: Text('Bottom Navigation Bar'),
-            ),
-          ),
-        ]),
-      ),
+      // builder: (context, state) => Scaffold(
+      //   body: Flex(direction: Axis.vertical, children: [
+      //     Expanded(
+      //       child: Row(children: [
+      //         Text('Home'),
+      //         Button(
+      //           text: 'Login',
+      //           onPressed: () => context.push(Routes.login),
+      //         ),
+      //         Button(
+      //           text: 'Register',
+      //           onPressed: () => context.push(Routes.register),
+      //         ),
+      //         Button(
+      //           text: 'Appointment',
+      //           onPressed: () => context.push(Routes.appointments),
+      //         )
+      //       ]),
+      //     ),
+      //     Expanded(
+      //       child: Center(
+      //         child: Text('Bottom Navigation Bar'),
+      //       ),
+      //     ),
+      //   ]),
+      // ),
+
+      // builder: (context, state) => const UserProfile(),
+      builder: (context, state) => const HomeScreen(),
+      // builder: (context, state) => Scaffold(
+      //   body: Flex(direction: Axis.vertical, children: [
+      //     Expanded(
+      //       child: Row(children: [
+      //         Text('Home'),
+      //         Button(
+      //           text: 'Login',
+      //           onPressed: () => context.push(Routes.login),
+      //         ),
+      //         Button(
+      //           text: 'Register',
+      //           onPressed: () => context.push(Routes.register),
+      //         ),
+      //       ]),
+      //     ),
+      //     Expanded(
+      //       child: Center(
+      //         child: Text('Bottom Navigation Bar'),
+      //       ),
+      //     ),
+      //   ]),
+      // ),
     ),
 
     // Appointment Routes
