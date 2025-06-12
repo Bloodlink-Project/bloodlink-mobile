@@ -21,6 +21,7 @@ mixin _$UserModel {
   String get firstName;
   @JsonKey(name: 'last_name')
   String get lastName;
+  @JsonKey(fromJson: Gender.fromJson)
   Gender? get gender;
   @JsonKey(name: 'date_of_birth')
   DateTime? get dateOfBirth;
@@ -28,7 +29,7 @@ mixin _$UserModel {
   bool get isActive;
   @JsonKey(name: 'phone_number')
   String? get phoneNumber;
-  @JsonKey(name: 'blood_group')
+  @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
   BloodGroup? get bloodGroup;
   @JsonKey(name: 'last_donation_date')
   DateTime? get lastDonationDate;
@@ -103,11 +104,12 @@ abstract mixin class $UserModelCopyWith<$Res> {
       String email,
       @JsonKey(name: 'first_name') String firstName,
       @JsonKey(name: 'last_name') String lastName,
-      Gender? gender,
+      @JsonKey(fromJson: Gender.fromJson) Gender? gender,
       @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
       @JsonKey(name: 'is_active') bool isActive,
       @JsonKey(name: 'phone_number') String? phoneNumber,
-      @JsonKey(name: 'blood_group') BloodGroup? bloodGroup,
+      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      BloodGroup? bloodGroup,
       @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
       @JsonKey(name: 'is_eligible') bool? isEligible});
 }
@@ -193,11 +195,12 @@ class _UserModel extends UserModel {
       required this.email,
       @JsonKey(name: 'first_name') required this.firstName,
       @JsonKey(name: 'last_name') required this.lastName,
-      this.gender,
+      @JsonKey(fromJson: Gender.fromJson) this.gender,
       @JsonKey(name: 'date_of_birth') this.dateOfBirth,
       @JsonKey(name: 'is_active') required this.isActive,
       @JsonKey(name: 'phone_number') this.phoneNumber,
-      @JsonKey(name: 'blood_group') this.bloodGroup,
+      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      this.bloodGroup,
       @JsonKey(name: 'last_donation_date') this.lastDonationDate,
       @JsonKey(name: 'is_eligible') this.isEligible})
       : super._();
@@ -215,6 +218,7 @@ class _UserModel extends UserModel {
   @JsonKey(name: 'last_name')
   final String lastName;
   @override
+  @JsonKey(fromJson: Gender.fromJson)
   final Gender? gender;
   @override
   @JsonKey(name: 'date_of_birth')
@@ -226,7 +230,7 @@ class _UserModel extends UserModel {
   @JsonKey(name: 'phone_number')
   final String? phoneNumber;
   @override
-  @JsonKey(name: 'blood_group')
+  @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
   final BloodGroup? bloodGroup;
   @override
   @JsonKey(name: 'last_donation_date')
@@ -311,11 +315,12 @@ abstract mixin class _$UserModelCopyWith<$Res>
       String email,
       @JsonKey(name: 'first_name') String firstName,
       @JsonKey(name: 'last_name') String lastName,
-      Gender? gender,
+      @JsonKey(fromJson: Gender.fromJson) Gender? gender,
       @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
       @JsonKey(name: 'is_active') bool isActive,
       @JsonKey(name: 'phone_number') String? phoneNumber,
-      @JsonKey(name: 'blood_group') BloodGroup? bloodGroup,
+      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      BloodGroup? bloodGroup,
       @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
       @JsonKey(name: 'is_eligible') bool? isEligible});
 }

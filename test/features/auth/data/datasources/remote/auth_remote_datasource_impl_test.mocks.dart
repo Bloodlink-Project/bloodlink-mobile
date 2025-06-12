@@ -105,6 +105,16 @@ class MockHttpClient extends _i1.Mock implements _i3.HttpClient {
           as _i4.Future<_i3.HttpResponse>);
 
   @override
+  _i4.Future<_i3.HttpResponse> patch(String? url, Map<String, dynamic>? body) =>
+      (super.noSuchMethod(
+            Invocation.method(#patch, [url, body]),
+            returnValue: _i4.Future<_i3.HttpResponse>.value(
+              _FakeHttpResponse_2(this, Invocation.method(#patch, [url, body])),
+            ),
+          )
+          as _i4.Future<_i3.HttpResponse>);
+
+  @override
   _i4.Future<_i3.HttpResponse> delete(String? url) =>
       (super.noSuchMethod(
             Invocation.method(#delete, [url]),

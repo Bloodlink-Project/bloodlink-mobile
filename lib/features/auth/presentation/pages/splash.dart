@@ -51,11 +51,16 @@ class SplashScreen extends StatelessWidget {
                 SizedBox(height: 20.h),
 
                 //
-                const Text(
-                  'Join Bloodlink, Save lives!',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w600,
+                GestureDetector(
+                  onTap: () => {
+                    context.read<AuthBloc>()..add(const AuthLoadRequested()),
+                  },
+                  child: const Text(
+                    'Join Bloodlink, Save lives!',
+                    style: TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 SizedBox(height: 20.h),
@@ -73,20 +78,6 @@ class SplashScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
-
-                //
-                ElevatedButton(
-                  onPressed: () {
-                    context.push(Routes.login);
-                  },
-                  child: const Text('Login'),
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    context.push(Routes.register);
-                  },
-                  child: const Text('Register'),
                 ),
               ],
             )),

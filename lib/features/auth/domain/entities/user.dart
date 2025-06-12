@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import 'blood_group.dart';
+import '../../../../core/domain/entities/blood_group.dart';
 import 'gender.dart';
 
 class User extends Equatable {

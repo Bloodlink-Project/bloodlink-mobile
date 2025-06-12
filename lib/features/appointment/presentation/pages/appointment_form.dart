@@ -129,7 +129,7 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                           ),
                           TextButton(
                             onPressed: () {
-                              Navigator.pushNamed(context, '/appointments');
+                              context.pushNamed(Routes.appointments);
                             },
                             child: Text(
                               'Click Here',
@@ -234,6 +234,8 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                       SizedBox(height: 32.h),
                       BlocListener<AppointmentBloc, AppointmentState>(
                         listener: (context, state) {
+                          if (!mounted) return;
+
                           if (state is AppointmentAddedState ||
                               state is AppointmentUpdatedState) {
                             Navigator.pop(context);
