@@ -6,6 +6,7 @@ import 'bloc_observer.dart';
 import 'core/presentation/routes/router.dart';
 import 'features/appointment/presentation/bloc/appointment_bloc.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/transfusions/presentation/bloc/transfusion_bloc.dart';
 import 'injection_container.dart' as di;
 
 Future<void> main() async {
@@ -33,6 +34,10 @@ class App extends StatelessWidget {
         // AppointmentBloc
         BlocProvider(
           create: (context) => di.serviceLocator<AppointmentBloc>(),
+        ),
+        // TransfusionBloc
+        BlocProvider(
+          create: (context) => di.serviceLocator<TransfusionBloc>(),
         ),
       ],
       child: ScreenUtilInit(

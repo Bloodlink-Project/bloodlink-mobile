@@ -28,7 +28,7 @@ class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
 
     log('Login response: ${response.statusCode}');
     if (response.statusCode == 200) {
-      log('Login successful: ${jsonDecode(response.body)}');
+      log('Login successful: ${jsonDecode(response.body)} LoginSuccessResponse.fromJson(jsonDecode(response.body))');
       return LoginSuccessResponse.fromJson(jsonDecode(response.body));
     } else if (response.statusCode == 403) {
       log('Login failed: ${response.body}');

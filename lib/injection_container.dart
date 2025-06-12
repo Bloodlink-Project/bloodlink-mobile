@@ -11,6 +11,10 @@ import 'features/appointment/presentation/bloc/appointment_bloc.dart';
 import 'features/auth/data/data.dart';
 import 'features/auth/domain/domain.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/transfusions/data/data.dart';
+import 'features/transfusions/domain/domain.dart';
+import 'features/transfusions/domain/usecases/get_transfusion_by_id.dart';
+import 'features/transfusions/presentation/bloc/transfusion_bloc.dart';
 
 final serviceLocator = GetIt.instance;
 
@@ -47,6 +51,7 @@ Future<void> init() async {
   //! Feature_#2 (Appointment) -----------------------------------------------------
   // Bloc
   serviceLocator.registerFactory(() => AppointmentBloc(
+        getCurrentUser: serviceLocator<GetCurrentUser>(),
         getAppointment: serviceLocator<GetAppointmentById>(),
         getAllAppointments: serviceLocator<GetAppointments>(),
         createAppointment: serviceLocator<CreateAppointment>(),
@@ -78,6 +83,33 @@ Future<void> init() async {
       AppointmentLocalDatasourceImpl(sharedPreferences: serviceLocator()));
   serviceLocator.registerLazySingleton<AppointmentRemoteDatasource>(
       () => AppointmentRemoteDatasourceImpl(client: serviceLocator()));
+
+  //! Feature_#3 (Transfusion) -----------------------------------------------------
+  // Bloc
+  serviceLocator.registerFactory(() => TransfusionBloc(
+        getCurrentUser: serviceLocator<GetCurrentUser>(),
+        getTransfusion: serviceLocator<GetTransfusionById>(),
+        getAllTransfusions: serviceLocator<GetTransfusions>(),
+      ));
+
+  // Use cases
+  serviceLocator
+      .registerLazySingleton(() => GetTransfusionById(serviceLocator()));
+  serviceLocator.registerLazySingleton(() => GetTransfusions(serviceLocator()));
+
+  // Repository
+  serviceLocator.registerLazySingleton<TransfusionRepository>(() =>
+      TransfusionRepositoryImpl(
+          client: serviceLocator(),
+          remoteDataSource: serviceLocator(),
+          localDataSource: serviceLocator(),
+          networkInfo: serviceLocator()));
+
+  // Data
+  serviceLocator.registerLazySingleton<TransfusionLocalDatasource>(() =>
+      TransfusionLocalDatasourceImpl(sharedPreferences: serviceLocator()));
+  serviceLocator.registerLazySingleton<TransfusionRemoteDatasource>(
+      () => TransfusionRemoteDatasourceImpl(client: serviceLocator()));
 
   //! Core ---------------------------------------------------------------------
   serviceLocator.registerLazySingleton<NetworkInfo>(

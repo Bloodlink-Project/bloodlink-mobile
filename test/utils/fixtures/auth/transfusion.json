@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "blood_group": "A+",
+      "usage_date": "2025-06-11T20:56:29.454000",
+      "notes": "string",
+      "patient_id": "6ff7cbef-135f-4fb6-abcd-60146d9e723c",
+      "hospital_id": "50e773a6-ca96-4966-ac0a-072588f181e7",
+      "medical_staff_id": "095d350a-039d-46cb-b8a1-5e44bb6fe323",
+      "id": "4a1cf20c-0c65-4209-8c19-3b79bafa936e",
+      "created_at": "2025-06-11T18:43:07.041781",
+      "updated_at": "2025-06-11T18:43:07.041781",
+      "patient": {
+        "id": "6ff7cbef-135f-4fb6-abcd-60146d9e723c",
+        "first_name": "Adugna Kebede",
+        "last_name": "Alehegn",
+        "date_of_birth": "2004-01-01T00:00:00",
+        "gender": "Male",
+        "phone_number": null,
+        "emr_id": "9ede72aa-baf0-4ae2-81f8-6465fedc5f63",
+        "hospital_id": "50e773a6-ca96-4966-ac0a-072588f181e7"
+      },
+      "hospital": {
+        "id": "50e773a6-ca96-4966-ac0a-072588f181e7",
+        "name": "Yekatit 12",
+        "license_document": "https://github.com/Bloodlink-Project/bloodlink-api",
+        "location": "Addis Ababa, Ethiopia",
+        "status": "Verified",
+        "fhir_url": "https://emr.koyeb.app"
+      },
+      "medical_staff": {
+        "id": "095d350a-039d-46cb-b8a1-5e44bb6fe323",
+        "email": "meraf000@gmail.com",
+        "first_name": "Abebe",
+        "last_name": "Kebede",
+        "is_active": true,
+        "is_superuser": true,
+        "gender": "Male",
+        "date_of_birth": null
+      },
+      "units": [
+        {
+          "id": "6906e4ac-b78f-4340-927e-6e2b2dcaca2c",
+          "component_type": "Whole Blood",
+          "quantity": 360,
+          "status": "Available",
+          "expiry_date": "2025-05-30T11:21:48.854000",
+          "hospital_id": null,
+          "donation_id": "7148dd6d-b0e8-4932-8d8c-37d7684ab93d",
+          "current_location_type": "hospital",
+          "current_bloodbank_id": "7dc6bdd5-2611-4867-b0dc-8a82fa70d5af",
+          "current_hospital_id": "50e773a6-ca96-4966-ac0a-072588f181e7",
+          "transfusion_id": "4a1cf20c-0c65-4209-8c19-3b79bafa936e"
+        }
+      ]
+    }
+  ],
+  "search_options": {
+    "ordering": "-id",
+    "page": 1,
+    "page_size": 1,
+    "total_count": 1
+  }
+}

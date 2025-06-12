@@ -13,7 +13,7 @@
     "role": null,
     "gender": null,
     "date_of_birth": null,
-    "blood_group": null,
+    "blood_group": "A+",
     "last_donation_date": null,
     "is_eligible": null,
     "managed_collection_center": null,

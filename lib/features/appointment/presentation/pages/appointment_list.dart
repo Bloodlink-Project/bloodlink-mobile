@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/presentation/widgets/snackbar.dart';
 import '../../../../injection_container.dart';
+import '../../../auth/domain/domain.dart';
 import '../../domain/domain.dart';
 import '../bloc/appointment_bloc.dart';
 import '../widgets/appointment_card.dart';
@@ -19,6 +20,7 @@ class AppointmentScreen extends StatelessWidget {
       ),
       body: BlocProvider(
         create: (context) => AppointmentBloc(
+          getCurrentUser: serviceLocator<GetCurrentUser>(),
           getAppointment: serviceLocator<GetAppointmentById>(),
           getAllAppointments: serviceLocator<GetAppointments>(),
           createAppointment: serviceLocator<CreateAppointment>(),

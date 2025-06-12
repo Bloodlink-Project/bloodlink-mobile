@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/usecase.dart';
+import '../../../auth/domain/domain.dart';
 import '../../domain/domain.dart';
 
 import 'appointment_event.dart';
@@ -15,6 +16,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
   final CreateAppointment createAppointment;
   final UpdateAppointment updateAppointment;
   final DeleteAppointment deleteAppointment;
+  final GetCurrentUser getCurrentUser;
 
   AppointmentBloc({
     required this.getAppointment,
@@ -22,6 +24,7 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
     required this.createAppointment,
     required this.updateAppointment,
     required this.deleteAppointment,
+    required this.getCurrentUser,
   }) : super(AppointmentInitialState()) {
     on<GetSingleAppointmentEvent>(_getAppointment);
     on<LoadAllAppointmentsEvent>(_getAllAppointments);
@@ -45,7 +48,16 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
       LoadAllAppointmentsEvent event, Emitter<AppointmentState> emit) async {
     emit(AppointmentLoadingState());
 
-    final result = await getAllAppointments(NoParams());
+    final userResult = await getCurrentUser(NoParams());
+    if (userResult.isLeft()) {
+      emit(AppointmentErrorState('User not found'));
+      return;
+    }
+
+    final user = userResult.getOrElse(() => throw Exception('User not found'));
+
+    final result =
+        await getAllAppointments(GetAppointmentsParams(donorId: user.id));
 
     result.fold(
       (failure) => emit(AppointmentErrorState(failure.toString())),

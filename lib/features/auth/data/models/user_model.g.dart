@@ -11,13 +11,13 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
       email: json['email'] as String,
       firstName: json['first_name'] as String,
       lastName: json['last_name'] as String,
-      gender: $enumDecodeNullable(_$GenderEnumMap, json['gender']),
+      gender: Gender.fromJson(json['gender'] as String?),
       dateOfBirth: json['date_of_birth'] == null
           ? null
           : DateTime.parse(json['date_of_birth'] as String),
       isActive: json['is_active'] as bool,
       phoneNumber: json['phone_number'] as String?,
-      bloodGroup: $enumDecodeNullable(_$BloodGroupEnumMap, json['blood_group']),
+      bloodGroup: BloodGroup.fromJson(json['blood_group'] as String?),
       lastDonationDate: json['last_donation_date'] == null
           ? null
           : DateTime.parse(json['last_donation_date'] as String),
@@ -42,6 +42,7 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
 const _$GenderEnumMap = {
   Gender.male: 'male',
   Gender.female: 'female',
+  Gender.unknown: 'unknown',
 };
 
 const _$BloodGroupEnumMap = {

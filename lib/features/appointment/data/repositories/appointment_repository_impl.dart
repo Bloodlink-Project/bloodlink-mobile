@@ -24,9 +24,10 @@ class AppointmentRepositoryImpl implements AppointmentRepository {
   });
 
   @override
-  Future<Either<Failure, List<Appointment>>> getAppointments() async {
+  Future<Either<Failure, List<Appointment>>> getAppointments(
+      String donorId) async {
     try {
-      final appointmentModels = await remoteDataSource.getAppointments();
+      final appointmentModels = await remoteDataSource.getAppointments(donorId);
       final appointments = appointmentModels
           .map<Appointment>((model) => model.toEntity())
           .toList();
