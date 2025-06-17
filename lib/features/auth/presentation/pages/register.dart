@@ -23,17 +23,6 @@ class RegisterPage extends StatelessWidget {
         }
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('New Donor Registration'),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.login),
-              onPressed: () {
-                context.go(Routes.login);
-              },
-            ),
-          ],
-        ),
         body: Container(
           height: 690.h,
           decoration: BoxDecoration(

@@ -11,6 +11,15 @@ import 'features/appointment/presentation/bloc/appointment_bloc.dart';
 import 'features/auth/data/data.dart';
 import 'features/auth/domain/domain.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/collection_center/data/datasources/local/collection_center_local_datasource.dart';
+import 'features/collection_center/data/datasources/local/collection_center_local_datasource_impl.dart';
+import 'features/collection_center/data/datasources/remote/collection_center_remote_datasource.dart';
+import 'features/collection_center/data/datasources/remote/collection_center_remote_datasource_impl.dart';
+import 'features/collection_center/data/repositories/collection_center_repository_impl.dart';
+import 'features/collection_center/domain/repositories/collection_center_repository.dart';
+import 'features/collection_center/domain/usecases/get_collection_center_by_id.dart';
+import 'features/collection_center/domain/usecases/get_collection_centers.dart';
+import 'features/collection_center/presentation/bloc/collection_center_bloc.dart';
 import 'features/transfusions/data/data.dart';
 import 'features/transfusions/domain/domain.dart';
 import 'features/transfusions/domain/usecases/get_transfusion_by_id.dart';
@@ -110,6 +119,34 @@ Future<void> init() async {
       TransfusionLocalDatasourceImpl(sharedPreferences: serviceLocator()));
   serviceLocator.registerLazySingleton<TransfusionRemoteDatasource>(
       () => TransfusionRemoteDatasourceImpl(client: serviceLocator()));
+
+  //! Feature_#4 (Collection Center) -----------------------------------------------------
+  // Bloc
+  serviceLocator.registerFactory(() => CollectionCenterBloc(
+        getCurrentUser: serviceLocator<GetCurrentUser>(),
+        getCollectionCenter: serviceLocator<GetCollectionCenterById>(),
+        getAllCollectionCenters: serviceLocator<GetCollectionCenters>(),
+      ));
+
+  // Use cases
+  serviceLocator
+      .registerLazySingleton(() => GetCollectionCenterById(serviceLocator()));
+  serviceLocator
+      .registerLazySingleton(() => GetCollectionCenters(serviceLocator()));
+
+  // Repository
+  serviceLocator.registerLazySingleton<CollectionCenterRepository>(() =>
+      CollectionCenterRepositoryImpl(
+          client: serviceLocator(),
+          remoteDataSource: serviceLocator(),
+          localDataSource: serviceLocator(),
+          networkInfo: serviceLocator()));
+
+  // Data
+  serviceLocator.registerLazySingleton<CollectionCenterLocalDatasource>(() =>
+      CollectionCenterLocalDatasourceImpl(sharedPreferences: serviceLocator()));
+  serviceLocator.registerLazySingleton<CollectionCenterRemoteDatasource>(
+      () => CollectionCenterRemoteDatasourceImpl(client: serviceLocator()));
 
   //! Core ---------------------------------------------------------------------
   serviceLocator.registerLazySingleton<NetworkInfo>(

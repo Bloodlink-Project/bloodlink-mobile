@@ -14,6 +14,8 @@ class User extends Equatable {
   final BloodGroup? bloodGroup;
   final DateTime? lastDonationDate;
   final bool? isEligible;
+  final int? maxStreak;
+  final int? currentStreak;
   final bool isActive;
 
   const User({
@@ -27,6 +29,8 @@ class User extends Equatable {
     this.bloodGroup,
     this.lastDonationDate,
     this.isEligible,
+    this.maxStreak,
+    this.currentStreak,
     required this.isActive,
   });
 

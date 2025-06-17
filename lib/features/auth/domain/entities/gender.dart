@@ -17,4 +17,12 @@ enum Gender {
         return Gender.unknown;
     }
   }
+
+  static String toJson(Gender? gender) {
+    if (gender == null) {
+      return Gender.unknown.name;
+    }
+
+    return gender.name;
+  }
 }

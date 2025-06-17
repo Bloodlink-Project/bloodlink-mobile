@@ -107,13 +107,18 @@ class _SearchBar extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: Colors.red,
-            borderRadius: BorderRadius.circular(30),
+        GestureDetector(
+          onTap: () {
+            context.push(Routes.collectionCenters);
+          },
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: Colors.red,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: const Icon(Icons.location_on, color: Colors.white),
           ),
-          child: const Icon(Icons.location_on, color: Colors.white),
         ),
       ],
     );
@@ -168,12 +173,17 @@ class _BottomNavBar extends StatelessWidget {
       notchMargin: 8.0,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: const [
+        children: [
           Icon(Icons.water_drop, color: Colors.red), // Home
           Icon(Icons.calendar_today), // Appointments
           SizedBox(width: 40), // Space for FAB
           Icon(Icons.campaign), // Campaign
-          Icon(Icons.person_outline), // Profile
+          GestureDetector(
+            child: Icon(Icons.person_outline),
+            onTap: () => {
+              context.push(Routes.profile),
+            },
+          ), // Profile
         ],
       ),
     );

@@ -23,17 +23,6 @@ class LoginPage extends StatelessWidget {
         }
       },
       child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Login'),
-          actions: [
-            IconButton(
-              icon: const Icon(Icons.person_add),
-              onPressed: () {
-                context.go(Routes.register);
-              },
-            ),
-          ],
-        ),
         body: Container(
           height: 690.h,
           decoration: BoxDecoration(

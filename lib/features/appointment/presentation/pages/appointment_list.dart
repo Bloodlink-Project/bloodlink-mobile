@@ -10,7 +10,7 @@ import '../widgets/appointment_card.dart';
 import 'appointment_form.dart';
 
 class AppointmentScreen extends StatelessWidget {
-  const AppointmentScreen({Key? key}) : super(key: key);
+  const AppointmentScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,17 +18,7 @@ class AppointmentScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Appointments Scheduled'),
       ),
-      body: BlocProvider(
-        create: (context) => AppointmentBloc(
-          getCurrentUser: serviceLocator<GetCurrentUser>(),
-          getAppointment: serviceLocator<GetAppointmentById>(),
-          getAllAppointments: serviceLocator<GetAppointments>(),
-          createAppointment: serviceLocator<CreateAppointment>(),
-          updateAppointment: serviceLocator<UpdateAppointment>(),
-          deleteAppointment: serviceLocator<DeleteAppointment>(),
-        )..add(LoadAllAppointmentsEvent()),
-        child: AppointmentListView(),
-      ),
+      body: AppointmentListView(),
       floatingActionButton: Builder(
         builder: (context) => FloatingActionButton(
           onPressed: () {
@@ -53,11 +43,25 @@ class AppointmentScreen extends StatelessWidget {
 }
 
 class AppointmentListView extends StatelessWidget {
-  AppointmentListView({super.key});
+  const AppointmentListView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AppointmentBloc, AppointmentState>(
+    return BlocConsumer<AppointmentBloc, AppointmentState>(
+      listener: (context, state) {
+        if (state is AppointmentErrorState) {
+          showError(context, state.message);
+        } else if (state is AppointmentDeletedState) {
+          showInfo(context, 'Appointment deleted successfully');
+          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+        } else if (state is AppointmentAddedState) {
+          showSuccess(context, 'Appointment created successfully');
+          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+        } else if (state is AppointmentUpdatedState) {
+          showSuccess(context, 'Appointment updated successfully');
+          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+        }
+      },
       builder: (context, state) {
         if (state is AppointmentLoadingState) {
           return const Center(child: CircularProgressIndicator());
@@ -76,17 +80,6 @@ class AppointmentListView extends StatelessWidget {
               );
             },
           );
-        } else if (state is AppointmentErrorState) {
-          showError(context, state.message);
-        } else if (state is AppointmentDeletedState) {
-          showInfo(context, 'Appointment deleted successfully');
-          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
-        } else if (state is AppointmentAddedState) {
-          showSuccess(context, 'Appointment created successfully');
-          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
-        } else if (state is AppointmentUpdatedState) {
-          showSuccess(context, 'Appointment updated successfully');
-          context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
         }
         return const Center(child: Text('Please wait...'));
       },

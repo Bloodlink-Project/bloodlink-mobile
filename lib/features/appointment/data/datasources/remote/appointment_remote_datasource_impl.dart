@@ -74,7 +74,7 @@ class AppointmentRemoteDatasourceImpl extends AppointmentRemoteDatasource {
       appointment.toJson(),
     );
 
-    if (response.statusCode == 201) {
+    if (response.statusCode == 200) {
       return AppointmentModel.fromJson(jsonDecode(response.body));
     } else {
       throw ServerException(message: response.body);

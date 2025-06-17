@@ -21,7 +21,7 @@ mixin _$UserModel {
   String get firstName;
   @JsonKey(name: 'last_name')
   String get lastName;
-  @JsonKey(fromJson: Gender.fromJson)
+  @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson)
   Gender? get gender;
   @JsonKey(name: 'date_of_birth')
   DateTime? get dateOfBirth;
@@ -29,12 +29,19 @@ mixin _$UserModel {
   bool get isActive;
   @JsonKey(name: 'phone_number')
   String? get phoneNumber;
-  @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+  @JsonKey(
+      name: 'blood_group',
+      fromJson: BloodGroup.fromJson,
+      toJson: BloodGroup.toJson)
   BloodGroup? get bloodGroup;
   @JsonKey(name: 'last_donation_date')
   DateTime? get lastDonationDate;
   @JsonKey(name: 'is_eligible')
   bool? get isEligible;
+  @JsonKey(name: 'max_streak')
+  int? get maxStreak;
+  @JsonKey(name: 'streak')
+  int? get currentStreak;
 
   /// Create a copy of UserModel
   /// with the given fields replaced by the non-null parameter values.
@@ -69,7 +76,11 @@ mixin _$UserModel {
             (identical(other.lastDonationDate, lastDonationDate) ||
                 other.lastDonationDate == lastDonationDate) &&
             (identical(other.isEligible, isEligible) ||
-                other.isEligible == isEligible));
+                other.isEligible == isEligible) &&
+            (identical(other.maxStreak, maxStreak) ||
+                other.maxStreak == maxStreak) &&
+            (identical(other.currentStreak, currentStreak) ||
+                other.currentStreak == currentStreak));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -86,11 +97,13 @@ mixin _$UserModel {
       phoneNumber,
       bloodGroup,
       lastDonationDate,
-      isEligible);
+      isEligible,
+      maxStreak,
+      currentStreak);
 
   @override
   String toString() {
-    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible)';
+    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible, maxStreak: $maxStreak, currentStreak: $currentStreak)';
   }
 }
 
@@ -104,14 +117,19 @@ abstract mixin class $UserModelCopyWith<$Res> {
       String email,
       @JsonKey(name: 'first_name') String firstName,
       @JsonKey(name: 'last_name') String lastName,
-      @JsonKey(fromJson: Gender.fromJson) Gender? gender,
+      @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson) Gender? gender,
       @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
       @JsonKey(name: 'is_active') bool isActive,
       @JsonKey(name: 'phone_number') String? phoneNumber,
-      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      @JsonKey(
+          name: 'blood_group',
+          fromJson: BloodGroup.fromJson,
+          toJson: BloodGroup.toJson)
       BloodGroup? bloodGroup,
       @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
-      @JsonKey(name: 'is_eligible') bool? isEligible});
+      @JsonKey(name: 'is_eligible') bool? isEligible,
+      @JsonKey(name: 'max_streak') int? maxStreak,
+      @JsonKey(name: 'streak') int? currentStreak});
 }
 
 /// @nodoc
@@ -137,6 +155,8 @@ class _$UserModelCopyWithImpl<$Res> implements $UserModelCopyWith<$Res> {
     Object? bloodGroup = freezed,
     Object? lastDonationDate = freezed,
     Object? isEligible = freezed,
+    Object? maxStreak = freezed,
+    Object? currentStreak = freezed,
   }) {
     return _then(_self.copyWith(
       id: null == id
@@ -183,6 +203,14 @@ class _$UserModelCopyWithImpl<$Res> implements $UserModelCopyWith<$Res> {
           ? _self.isEligible
           : isEligible // ignore: cast_nullable_to_non_nullable
               as bool?,
+      maxStreak: freezed == maxStreak
+          ? _self.maxStreak
+          : maxStreak // ignore: cast_nullable_to_non_nullable
+              as int?,
+      currentStreak: freezed == currentStreak
+          ? _self.currentStreak
+          : currentStreak // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -195,14 +223,19 @@ class _UserModel extends UserModel {
       required this.email,
       @JsonKey(name: 'first_name') required this.firstName,
       @JsonKey(name: 'last_name') required this.lastName,
-      @JsonKey(fromJson: Gender.fromJson) this.gender,
+      @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson) this.gender,
       @JsonKey(name: 'date_of_birth') this.dateOfBirth,
       @JsonKey(name: 'is_active') required this.isActive,
       @JsonKey(name: 'phone_number') this.phoneNumber,
-      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      @JsonKey(
+          name: 'blood_group',
+          fromJson: BloodGroup.fromJson,
+          toJson: BloodGroup.toJson)
       this.bloodGroup,
       @JsonKey(name: 'last_donation_date') this.lastDonationDate,
-      @JsonKey(name: 'is_eligible') this.isEligible})
+      @JsonKey(name: 'is_eligible') this.isEligible,
+      @JsonKey(name: 'max_streak') this.maxStreak,
+      @JsonKey(name: 'streak') this.currentStreak})
       : super._();
   factory _UserModel.fromJson(Map<String, dynamic> json) =>
       _$UserModelFromJson(json);
@@ -218,7 +251,7 @@ class _UserModel extends UserModel {
   @JsonKey(name: 'last_name')
   final String lastName;
   @override
-  @JsonKey(fromJson: Gender.fromJson)
+  @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson)
   final Gender? gender;
   @override
   @JsonKey(name: 'date_of_birth')
@@ -230,7 +263,10 @@ class _UserModel extends UserModel {
   @JsonKey(name: 'phone_number')
   final String? phoneNumber;
   @override
-  @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+  @JsonKey(
+      name: 'blood_group',
+      fromJson: BloodGroup.fromJson,
+      toJson: BloodGroup.toJson)
   final BloodGroup? bloodGroup;
   @override
   @JsonKey(name: 'last_donation_date')
@@ -238,6 +274,12 @@ class _UserModel extends UserModel {
   @override
   @JsonKey(name: 'is_eligible')
   final bool? isEligible;
+  @override
+  @JsonKey(name: 'max_streak')
+  final int? maxStreak;
+  @override
+  @JsonKey(name: 'streak')
+  final int? currentStreak;
 
   /// Create a copy of UserModel
   /// with the given fields replaced by the non-null parameter values.
@@ -277,7 +319,11 @@ class _UserModel extends UserModel {
             (identical(other.lastDonationDate, lastDonationDate) ||
                 other.lastDonationDate == lastDonationDate) &&
             (identical(other.isEligible, isEligible) ||
-                other.isEligible == isEligible));
+                other.isEligible == isEligible) &&
+            (identical(other.maxStreak, maxStreak) ||
+                other.maxStreak == maxStreak) &&
+            (identical(other.currentStreak, currentStreak) ||
+                other.currentStreak == currentStreak));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -294,11 +340,13 @@ class _UserModel extends UserModel {
       phoneNumber,
       bloodGroup,
       lastDonationDate,
-      isEligible);
+      isEligible,
+      maxStreak,
+      currentStreak);
 
   @override
   String toString() {
-    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible)';
+    return 'UserModel(id: $id, email: $email, firstName: $firstName, lastName: $lastName, gender: $gender, dateOfBirth: $dateOfBirth, isActive: $isActive, phoneNumber: $phoneNumber, bloodGroup: $bloodGroup, lastDonationDate: $lastDonationDate, isEligible: $isEligible, maxStreak: $maxStreak, currentStreak: $currentStreak)';
   }
 }
 
@@ -315,14 +363,19 @@ abstract mixin class _$UserModelCopyWith<$Res>
       String email,
       @JsonKey(name: 'first_name') String firstName,
       @JsonKey(name: 'last_name') String lastName,
-      @JsonKey(fromJson: Gender.fromJson) Gender? gender,
+      @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson) Gender? gender,
       @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
       @JsonKey(name: 'is_active') bool isActive,
       @JsonKey(name: 'phone_number') String? phoneNumber,
-      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      @JsonKey(
+          name: 'blood_group',
+          fromJson: BloodGroup.fromJson,
+          toJson: BloodGroup.toJson)
       BloodGroup? bloodGroup,
       @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
-      @JsonKey(name: 'is_eligible') bool? isEligible});
+      @JsonKey(name: 'is_eligible') bool? isEligible,
+      @JsonKey(name: 'max_streak') int? maxStreak,
+      @JsonKey(name: 'streak') int? currentStreak});
 }
 
 /// @nodoc
@@ -348,6 +401,8 @@ class __$UserModelCopyWithImpl<$Res> implements _$UserModelCopyWith<$Res> {
     Object? bloodGroup = freezed,
     Object? lastDonationDate = freezed,
     Object? isEligible = freezed,
+    Object? maxStreak = freezed,
+    Object? currentStreak = freezed,
   }) {
     return _then(_UserModel(
       id: null == id
@@ -394,6 +449,14 @@ class __$UserModelCopyWithImpl<$Res> implements _$UserModelCopyWith<$Res> {
           ? _self.isEligible
           : isEligible // ignore: cast_nullable_to_non_nullable
               as bool?,
+      maxStreak: freezed == maxStreak
+          ? _self.maxStreak
+          : maxStreak // ignore: cast_nullable_to_non_nullable
+              as int?,
+      currentStreak: freezed == currentStreak
+          ? _self.currentStreak
+          : currentStreak // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }

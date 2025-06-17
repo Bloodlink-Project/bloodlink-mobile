@@ -69,8 +69,24 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
       AddAppointmentEvent event, Emitter<AppointmentState> emit) async {
     emit(AppointmentLoadingState());
 
-    final result =
-        await createAppointment(CreateAppointmentParams(event.appointment));
+    final userResult = await getCurrentUser(NoParams());
+    if (userResult.isLeft()) {
+      emit(AppointmentErrorState('User not found'));
+      return;
+    }
+
+    final user = userResult.getOrElse(() => throw Exception('User not found'));
+
+    final result = await createAppointment(
+      CreateAppointmentParams(
+        Appointment(
+            id: '',
+            scheduledTime: event.appointment.scheduledTime,
+            notes: event.appointment.notes,
+            collectionCenterId: event.appointment.collectionCenterId,
+            donorId: user.id),
+      ),
+    );
 
     result.fold(
       (failure) => emit(AppointmentErrorState(failure.toString())),
@@ -82,8 +98,24 @@ class AppointmentBloc extends Bloc<AppointmentEvent, AppointmentState> {
       UpdateAppointmentEvent event, Emitter<AppointmentState> emit) async {
     emit(AppointmentLoadingState());
 
-    final result =
-        await updateAppointment(UpdateAppointmentParams(event.appointment));
+    final userResult = await getCurrentUser(NoParams());
+    if (userResult.isLeft()) {
+      emit(AppointmentErrorState('User not found'));
+      return;
+    }
+
+    final user = userResult.getOrElse(() => throw Exception('User not found'));
+
+    final result = await updateAppointment(
+      UpdateAppointmentParams(
+        Appointment(
+            donorId: user.id,
+            collectionCenterId: event.appointment.collectionCenterId,
+            scheduledTime: event.appointment.scheduledTime,
+            notes: event.appointment.notes,
+            id: event.appointment.id),
+      ),
+    );
 
     result.fold(
       (failure) => emit(AppointmentErrorState(failure.toString())),

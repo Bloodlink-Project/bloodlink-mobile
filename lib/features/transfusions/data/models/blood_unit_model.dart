@@ -11,10 +11,16 @@ part 'blood_unit_model.g.dart';
 abstract class BloodUnitModel with _$BloodUnitModel {
   const factory BloodUnitModel({
     required String id,
-    @JsonKey(name: 'component_type', fromJson: ComponentType.fromJson)
+    @JsonKey(
+        name: 'component_type',
+        fromJson: ComponentType.fromJson,
+        toJson: ComponentType.toJson)
     required ComponentType componentType,
     required int quantity,
-    @JsonKey(name: 'status', fromJson: BloodUnitStatus.fromJson)
+    @JsonKey(
+        name: 'status',
+        fromJson: BloodUnitStatus.fromJson,
+        toJson: BloodUnitStatus.toJson)
     required BloodUnitStatus status,
     @JsonKey(name: 'expiry_date') required DateTime expiryDate,
   }) = _BloodUnitModel;

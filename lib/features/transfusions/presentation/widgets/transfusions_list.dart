@@ -22,6 +22,7 @@ class TransfusionListView extends StatelessWidget {
           return const Center(child: CircularProgressIndicator());
         } else if (state is AllTransfusionsLoadedState) {
           final transfusions = state.transfusions;
+
           if (transfusions.isEmpty) {
             return const Center(child: Text('No transfusions found.'));
           }

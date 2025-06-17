@@ -19,4 +19,11 @@ enum BloodUnitStatus {
         return unknown;
     }
   }
+
+  static String toJson(BloodUnitStatus? status) {
+    if (status == null) {
+      return unknown.name;
+    }
+    return status.name;
+  }
 }

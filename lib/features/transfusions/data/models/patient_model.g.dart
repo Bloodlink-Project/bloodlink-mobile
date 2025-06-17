@@ -19,11 +19,5 @@ Map<String, dynamic> _$PatientModelToJson(_PatientModel instance) =>
     <String, dynamic>{
       'id': instance.id,
       'date_of_birth': instance.dateOfBirth?.toIso8601String(),
-      'gender': _$GenderEnumMap[instance.gender],
+      'gender': Gender.toJson(instance.gender),
     };
-
-const _$GenderEnumMap = {
-  Gender.male: 'male',
-  Gender.female: 'female',
-  Gender.unknown: 'unknown',
-};

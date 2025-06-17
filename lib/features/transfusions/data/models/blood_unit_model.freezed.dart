@@ -16,10 +16,16 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BloodUnitModel {
   String get id;
-  @JsonKey(name: 'component_type', fromJson: ComponentType.fromJson)
+  @JsonKey(
+      name: 'component_type',
+      fromJson: ComponentType.fromJson,
+      toJson: ComponentType.toJson)
   ComponentType get componentType;
   int get quantity;
-  @JsonKey(name: 'status', fromJson: BloodUnitStatus.fromJson)
+  @JsonKey(
+      name: 'status',
+      fromJson: BloodUnitStatus.fromJson,
+      toJson: BloodUnitStatus.toJson)
   BloodUnitStatus get status;
   @JsonKey(name: 'expiry_date')
   DateTime get expiryDate;
@@ -69,10 +75,16 @@ abstract mixin class $BloodUnitModelCopyWith<$Res> {
   @useResult
   $Res call(
       {String id,
-      @JsonKey(name: 'component_type', fromJson: ComponentType.fromJson)
+      @JsonKey(
+          name: 'component_type',
+          fromJson: ComponentType.fromJson,
+          toJson: ComponentType.toJson)
       ComponentType componentType,
       int quantity,
-      @JsonKey(name: 'status', fromJson: BloodUnitStatus.fromJson)
+      @JsonKey(
+          name: 'status',
+          fromJson: BloodUnitStatus.fromJson,
+          toJson: BloodUnitStatus.toJson)
       BloodUnitStatus status,
       @JsonKey(name: 'expiry_date') DateTime expiryDate});
 }
@@ -126,10 +138,16 @@ class _$BloodUnitModelCopyWithImpl<$Res>
 class _BloodUnitModel extends BloodUnitModel {
   const _BloodUnitModel(
       {required this.id,
-      @JsonKey(name: 'component_type', fromJson: ComponentType.fromJson)
+      @JsonKey(
+          name: 'component_type',
+          fromJson: ComponentType.fromJson,
+          toJson: ComponentType.toJson)
       required this.componentType,
       required this.quantity,
-      @JsonKey(name: 'status', fromJson: BloodUnitStatus.fromJson)
+      @JsonKey(
+          name: 'status',
+          fromJson: BloodUnitStatus.fromJson,
+          toJson: BloodUnitStatus.toJson)
       required this.status,
       @JsonKey(name: 'expiry_date') required this.expiryDate})
       : super._();
@@ -139,12 +157,18 @@ class _BloodUnitModel extends BloodUnitModel {
   @override
   final String id;
   @override
-  @JsonKey(name: 'component_type', fromJson: ComponentType.fromJson)
+  @JsonKey(
+      name: 'component_type',
+      fromJson: ComponentType.fromJson,
+      toJson: ComponentType.toJson)
   final ComponentType componentType;
   @override
   final int quantity;
   @override
-  @JsonKey(name: 'status', fromJson: BloodUnitStatus.fromJson)
+  @JsonKey(
+      name: 'status',
+      fromJson: BloodUnitStatus.fromJson,
+      toJson: BloodUnitStatus.toJson)
   final BloodUnitStatus status;
   @override
   @JsonKey(name: 'expiry_date')
@@ -201,10 +225,16 @@ abstract mixin class _$BloodUnitModelCopyWith<$Res>
   @useResult
   $Res call(
       {String id,
-      @JsonKey(name: 'component_type', fromJson: ComponentType.fromJson)
+      @JsonKey(
+          name: 'component_type',
+          fromJson: ComponentType.fromJson,
+          toJson: ComponentType.toJson)
       ComponentType componentType,
       int quantity,
-      @JsonKey(name: 'status', fromJson: BloodUnitStatus.fromJson)
+      @JsonKey(
+          name: 'status',
+          fromJson: BloodUnitStatus.fromJson,
+          toJson: BloodUnitStatus.toJson)
       BloodUnitStatus status,
       @JsonKey(name: 'expiry_date') DateTime expiryDate});
 }
