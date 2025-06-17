@@ -25,22 +25,10 @@ _TransfusionModel _$TransfusionModelFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$TransfusionModelToJson(_TransfusionModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'blood_group': _$BloodGroupEnumMap[instance.bloodGroup],
+      'blood_group': BloodGroup.toJson(instance.bloodGroup),
       'usage_date': instance.dateOfBirth?.toIso8601String(),
       'patient': instance.patient,
       'hospital': instance.hospital,
       'units': instance.units,
       'notes': instance.notes,
     };
-
-const _$BloodGroupEnumMap = {
-  BloodGroup.aPositive: 'aPositive',
-  BloodGroup.aNegative: 'aNegative',
-  BloodGroup.bPositive: 'bPositive',
-  BloodGroup.bNegative: 'bNegative',
-  BloodGroup.abPositive: 'abPositive',
-  BloodGroup.abNegative: 'abNegative',
-  BloodGroup.oPositive: 'oPositive',
-  BloodGroup.oNegative: 'oNegative',
-  BloodGroup.unknown: 'unknown',
-};

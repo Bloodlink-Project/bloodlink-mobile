@@ -16,7 +16,10 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TransfusionModel {
   String get id;
-  @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+  @JsonKey(
+      name: 'blood_group',
+      fromJson: BloodGroup.fromJson,
+      toJson: BloodGroup.toJson)
   BloodGroup? get bloodGroup;
   @JsonKey(name: 'usage_date')
   DateTime? get dateOfBirth;
@@ -72,7 +75,10 @@ abstract mixin class $TransfusionModelCopyWith<$Res> {
   @useResult
   $Res call(
       {String id,
-      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      @JsonKey(
+          name: 'blood_group',
+          fromJson: BloodGroup.fromJson,
+          toJson: BloodGroup.toJson)
       BloodGroup? bloodGroup,
       @JsonKey(name: 'usage_date') DateTime? dateOfBirth,
       PatientModel patient,
@@ -163,7 +169,10 @@ class _$TransfusionModelCopyWithImpl<$Res>
 class _TransfusionModel extends TransfusionModel {
   const _TransfusionModel(
       {required this.id,
-      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      @JsonKey(
+          name: 'blood_group',
+          fromJson: BloodGroup.fromJson,
+          toJson: BloodGroup.toJson)
       this.bloodGroup,
       @JsonKey(name: 'usage_date') this.dateOfBirth,
       required this.patient,
@@ -178,7 +187,10 @@ class _TransfusionModel extends TransfusionModel {
   @override
   final String id;
   @override
-  @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+  @JsonKey(
+      name: 'blood_group',
+      fromJson: BloodGroup.fromJson,
+      toJson: BloodGroup.toJson)
   final BloodGroup? bloodGroup;
   @override
   @JsonKey(name: 'usage_date')
@@ -251,7 +263,10 @@ abstract mixin class _$TransfusionModelCopyWith<$Res>
   @useResult
   $Res call(
       {String id,
-      @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+      @JsonKey(
+          name: 'blood_group',
+          fromJson: BloodGroup.fromJson,
+          toJson: BloodGroup.toJson)
       BloodGroup? bloodGroup,
       @JsonKey(name: 'usage_date') DateTime? dateOfBirth,
       PatientModel patient,

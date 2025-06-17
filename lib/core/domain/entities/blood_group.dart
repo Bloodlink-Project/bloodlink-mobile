@@ -35,4 +35,11 @@ enum BloodGroup {
         return BloodGroup.unknown;
     }
   }
+
+  static String toJson(BloodGroup? bloodGroup) {
+    if (bloodGroup == null) {
+      return BloodGroup.unknown.name;
+    }
+    return bloodGroup.name;
+  }
 }

@@ -18,7 +18,7 @@ mixin _$PatientModel {
   String get id;
   @JsonKey(name: 'date_of_birth')
   DateTime? get dateOfBirth;
-  @JsonKey(fromJson: Gender.fromJson)
+  @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson)
   Gender? get gender;
 
   /// Create a copy of PatientModel
@@ -62,7 +62,8 @@ abstract mixin class $PatientModelCopyWith<$Res> {
   $Res call(
       {String id,
       @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
-      @JsonKey(fromJson: Gender.fromJson) Gender? gender});
+      @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson)
+      Gender? gender});
 }
 
 /// @nodoc
@@ -104,7 +105,7 @@ class _PatientModel extends PatientModel {
   const _PatientModel(
       {required this.id,
       @JsonKey(name: 'date_of_birth') this.dateOfBirth,
-      @JsonKey(fromJson: Gender.fromJson) this.gender})
+      @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson) this.gender})
       : super._();
   factory _PatientModel.fromJson(Map<String, dynamic> json) =>
       _$PatientModelFromJson(json);
@@ -115,7 +116,7 @@ class _PatientModel extends PatientModel {
   @JsonKey(name: 'date_of_birth')
   final DateTime? dateOfBirth;
   @override
-  @JsonKey(fromJson: Gender.fromJson)
+  @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson)
   final Gender? gender;
 
   /// Create a copy of PatientModel
@@ -165,7 +166,8 @@ abstract mixin class _$PatientModelCopyWith<$Res>
   $Res call(
       {String id,
       @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
-      @JsonKey(fromJson: Gender.fromJson) Gender? gender});
+      @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson)
+      Gender? gender});
 }
 
 /// @nodoc

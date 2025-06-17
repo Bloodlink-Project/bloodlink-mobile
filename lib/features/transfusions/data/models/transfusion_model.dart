@@ -15,7 +15,10 @@ abstract class TransfusionModel with _$TransfusionModel {
 
   const factory TransfusionModel({
     required String id,
-    @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+    @JsonKey(
+        name: 'blood_group',
+        fromJson: BloodGroup.fromJson,
+        toJson: BloodGroup.toJson)
     BloodGroup? bloodGroup,
     @JsonKey(name: 'usage_date') DateTime? dateOfBirth,
     required PatientModel patient,

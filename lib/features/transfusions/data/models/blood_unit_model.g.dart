@@ -18,25 +18,8 @@ _BloodUnitModel _$BloodUnitModelFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$BloodUnitModelToJson(_BloodUnitModel instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'component_type': _$ComponentTypeEnumMap[instance.componentType]!,
+      'component_type': ComponentType.toJson(instance.componentType),
       'quantity': instance.quantity,
-      'status': _$BloodUnitStatusEnumMap[instance.status]!,
+      'status': BloodUnitStatus.toJson(instance.status),
       'expiry_date': instance.expiryDate.toIso8601String(),
     };
-
-const _$ComponentTypeEnumMap = {
-  ComponentType.wholeBlood: 'wholeBlood',
-  ComponentType.rbc: 'rbc',
-  ComponentType.ffp: 'ffp',
-  ComponentType.platelets: 'platelets',
-  ComponentType.cryoprecipitate: 'cryoprecipitate',
-  ComponentType.wbc: 'wbc',
-  ComponentType.unknown: 'unknown',
-};
-
-const _$BloodUnitStatusEnumMap = {
-  BloodUnitStatus.available: 'available',
-  BloodUnitStatus.used: 'used',
-  BloodUnitStatus.expired: 'expired',
-  BloodUnitStatus.unknown: 'unknown',
-};

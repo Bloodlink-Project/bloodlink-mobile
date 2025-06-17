@@ -29,4 +29,11 @@ enum ComponentType {
         return unknown;
     }
   }
+
+  static String toJson(ComponentType? componentType) {
+    if (componentType == null) {
+      return unknown.name;
+    }
+    return componentType.name;
+  }
 }

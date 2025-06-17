@@ -7,8 +7,7 @@ import '../pages/appointment_detail.dart';
 import '../pages/appointment_form.dart';
 
 class AppointmentCard extends StatelessWidget {
-  final dynamic
-      appointment; // Replace 'dynamic' with your actual Appointment model type
+  final dynamic appointment;
 
   const AppointmentCard({super.key, required this.appointment});
 
@@ -41,16 +40,22 @@ class AppointmentCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Expanded(
-                    child: Text(
-                      appointment.notes,
-                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                  Row(
+                    children: [
+                      Icon(Icons.calendar_today,
+                          size: 16,
+                          color: Theme.of(context).colorScheme.secondary),
+                      const SizedBox(width: 8),
+                      Text(
+                        DateFormat('MMM dd, yyyy')
+                            .format(appointment.scheduledTime),
+                        style:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Theme.of(context).colorScheme.primary,
+                                ),
+                      ),
+                    ],
                   ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
@@ -81,23 +86,6 @@ class AppointmentCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Row(
-                children: [
-                  Icon(Icons.calendar_today,
-                      size: 16, color: Theme.of(context).colorScheme.secondary),
-                  const SizedBox(width: 8),
-                  Text(
-                    DateFormat('MMM dd, yyyy - hh:mm a')
-                        .format(appointment.scheduledTime),
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context)
-                              .colorScheme
-                              .onSurface
-                              .withOpacity(0.7),
-                        ),
-                  ),
-                ],
-              ),
               if (appointment.notes.isNotEmpty) ...[
                 const SizedBox(height: 8),
                 Text(

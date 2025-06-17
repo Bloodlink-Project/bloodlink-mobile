@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 int calculateAge(DateTime? birthDate) {
   if (birthDate == null) return 0;
 
@@ -19,4 +21,12 @@ String formatDate(DateTime date) {
 
 String formatDateTime(DateTime dateTime) {
   return '${dateTime.day.toString().padLeft(2, '0')}/${dateTime.month.toString().padLeft(2, '0')}/${dateTime.year} ${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}';
+}
+
+String formatDonationDate(DateTime date) {
+  return DateFormat('MMM d, y').format(date);
+}
+
+DateTime getNextEligibleDonationDate(DateTime lastDonationDate) {
+  return lastDonationDate.add(const Duration(days: 90));
 }

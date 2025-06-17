@@ -16,14 +16,19 @@ abstract class UserModel with _$UserModel {
     required String email,
     @JsonKey(name: 'first_name') required String firstName,
     @JsonKey(name: 'last_name') required String lastName,
-    @JsonKey(fromJson: Gender.fromJson) Gender? gender,
+    @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson) Gender? gender,
     @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
     @JsonKey(name: 'is_active') required bool isActive,
     @JsonKey(name: 'phone_number') String? phoneNumber,
-    @JsonKey(name: 'blood_group', fromJson: BloodGroup.fromJson)
+    @JsonKey(
+        name: 'blood_group',
+        fromJson: BloodGroup.fromJson,
+        toJson: BloodGroup.toJson)
     BloodGroup? bloodGroup,
     @JsonKey(name: 'last_donation_date') DateTime? lastDonationDate,
     @JsonKey(name: 'is_eligible') bool? isEligible,
+    @JsonKey(name: 'max_streak') int? maxStreak,
+    @JsonKey(name: 'streak') int? currentStreak,
   }) = _UserModel;
 
   factory UserModel.fromJson(Map<String, dynamic> json) =>
@@ -31,16 +36,19 @@ abstract class UserModel with _$UserModel {
 
   toEntity() {
     return User(
-        id: id,
-        email: email,
-        firstName: firstName,
-        lastName: lastName,
-        gender: gender,
-        dateOfBirth: dateOfBirth,
-        isActive: isActive,
-        phoneNumber: phoneNumber,
-        bloodGroup: bloodGroup,
-        lastDonationDate: lastDonationDate,
-        isEligible: isEligible);
+      id: id,
+      email: email,
+      firstName: firstName,
+      lastName: lastName,
+      gender: gender,
+      dateOfBirth: dateOfBirth,
+      isActive: isActive,
+      phoneNumber: phoneNumber,
+      bloodGroup: bloodGroup,
+      lastDonationDate: lastDonationDate,
+      isEligible: isEligible,
+      maxStreak: maxStreak,
+      currentStreak: currentStreak,
+    );
   }
 }

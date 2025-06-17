@@ -5,15 +5,19 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/presentation/routes/app_routes.dart';
 import '../../../../core/presentation/widgets/snackbar.dart';
+
 import '../../../auth/presentation/widgets/gradient_button.dart';
+import '../../../collection_center/domain/entities/collection_center.dart';
+import '../../../collection_center/presentation/bloc/collection_center_bloc.dart';
 import '../../domain/entities/appointment.dart';
 import '../bloc/appointment_bloc.dart';
 import '../widgets/text_field.dart';
 
 class AppointmentFormScreen extends StatefulWidget {
   final Appointment? appointment;
+  final CollectionCenter? center;
 
-  const AppointmentFormScreen({super.key, this.appointment});
+  const AppointmentFormScreen({super.key, this.appointment, this.center});
 
   @override
   _AppointmentFormScreenState createState() => _AppointmentFormScreenState();
@@ -22,26 +26,22 @@ class AppointmentFormScreen extends StatefulWidget {
 class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _notesController;
-  late TextEditingController _donorIdController;
-  late TextEditingController _collectionCenterIdController;
+
   late DateTime? _selectedDate;
+  CollectionCenter? _selectedCenter;
 
   @override
   void initState() {
     super.initState();
     _selectedDate = widget.appointment?.scheduledTime;
     _notesController = TextEditingController(text: widget.appointment?.notes);
-    _donorIdController =
-        TextEditingController(text: widget.appointment?.donorId);
-    _collectionCenterIdController =
-        TextEditingController(text: widget.appointment?.collectionCenterId);
+    _selectedCenter = widget.center;
+    context.read<CollectionCenterBloc>().add(LoadAllCollectionCentersEvent());
   }
 
   @override
   void dispose() {
     _notesController.dispose();
-    _donorIdController.dispose();
-    _collectionCenterIdController.dispose();
     super.dispose();
   }
 
@@ -64,25 +64,27 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
     return BlocListener<AppointmentBloc, AppointmentState>(
       listener: (context, state) {
         if (state is AllAppointmentsLoadedState) {
-          context.go(Routes.appointments);
           // showInfo(context, 'Scheduled appointments loaded successfully');
         } else if (state is AppointmentErrorState) {
           showError(context, state.message);
         } else if (state is AppointmentDeletedState) {
           showInfo(context, 'Appointment deleted successfully');
-          Navigator.pop(context);
           context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+          context.pop();
         } else if (state is AppointmentAddedState) {
           showSuccess(context, 'Appointment created successfully');
-          Navigator.pop(context);
           context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+          context.pop();
         } else if (state is AppointmentUpdatedState) {
           showSuccess(context, 'Appointment updated successfully');
-          Navigator.pop(context);
           context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+          context.pop();
         }
       },
       child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Schedule Appointment'),
+        ),
         body: Container(
           height: 690.h,
           decoration: BoxDecoration(
@@ -102,46 +104,31 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          IconButton(
-                            icon: const Icon(Icons.arrow_back),
-                            onPressed: () => Navigator.pop(context),
-                          ),
-                          Text(
-                            'Appointment Form',
-                            style: TextStyle(
-                              fontSize: 24.sp,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          )
-                        ],
-                      ),
                       SizedBox(height: 16.h),
-                      Row(
-                        children: [
-                          Text(
-                            'Already Fill the Appointment Form?',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              color: Colors.grey.shade700,
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () {
-                              context.pushNamed(Routes.appointments);
-                            },
-                            child: Text(
-                              'Click Here',
-                              style: TextStyle(
-                                fontSize: 14.sp,
-                                color: Theme.of(context).colorScheme.primary,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
+                      // Row(
+                      //   children: [
+                      //     Text(
+                      //       'Already Fill the Appointment Form?',
+                      //       style: TextStyle(
+                      //         fontSize: 14.sp,
+                      //         color: Colors.grey.shade700,
+                      //       ),
+                      //     ),
+                      //     TextButton(
+                      //       onPressed: () {
+                      //         context.pushNamed(Routes.appointments);
+                      //       },
+                      //       child: Text(
+                      //         'Click Here',
+                      //         style: TextStyle(
+                      //           fontSize: 14.sp,
+                      //           color: Theme.of(context).colorScheme.primary,
+                      //           fontWeight: FontWeight.w500,
+                      //         ),
+                      //       ),
+                      //     )
+                      //   ],
+                      // ),
                       SizedBox(height: 24.h),
                       Column(
                         mainAxisAlignment: MainAxisAlignment.start,
@@ -153,12 +140,103 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                                 fontWeight: FontWeight.w500,
                               )),
                           SizedBox(height: 8.h),
-                          BuildTextField(
-                            controller: _collectionCenterIdController,
-                            label: 'Select donation center',
-                            validator: (value) => value == null || value.isEmpty
-                                ? 'Please select a donation center'
-                                : null,
+                          BlocBuilder<CollectionCenterBloc,
+                              CollectionCenterState>(
+                            builder: (context, state) {
+                              if (state is CollectionCenterLoadingState) {
+                                return Center(
+                                  child: CircularProgressIndicator(),
+                                );
+                              } else if (state
+                                  is AllCollectionCentersLoadedState) {
+                                if (state.collectionCenters.isEmpty) {
+                                  return Text(
+                                    'No donation centers available',
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 14.sp,
+                                    ),
+                                  );
+                                }
+
+                                _selectedCenter = widget.center ??
+                                    state.collectionCenters.first;
+
+                                return DropdownButtonFormField<
+                                    CollectionCenter>(
+                                  value: _selectedCenter,
+                                  items: state.collectionCenters
+                                      .map((center) => DropdownMenuItem(
+                                            value: center,
+                                            child: Text(center.name),
+                                          ))
+                                      .toList(),
+                                  onChanged: (newValue) {
+                                    setState(() {
+                                      _selectedCenter = newValue;
+                                    });
+                                  },
+                                  decoration: InputDecoration(
+                                    labelText: 'Select donation center',
+                                    border: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(12)),
+                                  ),
+                                  validator: (value) => value == null
+                                      ? 'Please select a donation center'
+                                      : null,
+                                );
+                              } else if (state
+                                  is CollectionCentersSearchState) {
+                                if (state.collectionCenters.isEmpty) {
+                                  return Text(
+                                    'No donation centers available',
+                                    style: TextStyle(
+                                      color: Colors.red,
+                                      fontSize: 14.sp,
+                                    ),
+                                  );
+                                }
+
+                                _selectedCenter = widget.center ??
+                                    state.collectionCenters.first;
+
+                                return DropdownButtonFormField<
+                                    CollectionCenter>(
+                                  value: _selectedCenter,
+                                  items: state.collectionCenters
+                                      .map((center) => DropdownMenuItem(
+                                            value: center,
+                                            child: Text(center.name),
+                                          ))
+                                      .toList(),
+                                  onChanged: (newValue) {
+                                    setState(() {
+                                      _selectedCenter = newValue;
+                                    });
+                                  },
+                                  decoration: InputDecoration(
+                                    labelText: 'Select donation center',
+                                    border: OutlineInputBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(12)),
+                                  ),
+                                  validator: (value) => value == null
+                                      ? 'Please select a donation center'
+                                      : null,
+                                );
+                              } else if (state is CollectionCenterErrorState) {
+                                return Text(
+                                  'Error loading centers: ${state.message}',
+                                  style: TextStyle(
+                                    color: Colors.red,
+                                    fontSize: 14.sp,
+                                  ),
+                                );
+                              }
+
+                              return SizedBox.shrink();
+                            },
                           )
                         ],
                       ),
@@ -210,7 +288,7 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                                   children: [
                                     Text(
                                       _selectedDate == null
-                                          ? 'Birth of date'
+                                          ? 'Date'
                                           : _selectedDate!
                                               .toString()
                                               .substring(0, 10),
@@ -236,9 +314,11 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                         listener: (context, state) {
                           if (!mounted) return;
 
-                          if (state is AppointmentAddedState ||
-                              state is AppointmentUpdatedState) {
-                            Navigator.pop(context);
+                          if (state is AppointmentAddedState) {
+                            context
+                                .read<AppointmentBloc>()
+                                .add(LoadAllAppointmentsEvent());
+                          } else if (state is AppointmentUpdatedState) {
                             context
                                 .read<AppointmentBloc>()
                                 .add(LoadAllAppointmentsEvent());
@@ -253,16 +333,19 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                           width: double.infinity,
                           child: GradientButton(
                             onPressed: () {
-                              if (_formKey.currentState!.validate()) {
+                              if (_formKey.currentState!.validate() &&
+                                  _selectedCenter != null) {
                                 final appointment = Appointment(
                                   id: widget.appointment?.id ??
                                       DateTime.now().toString(),
                                   scheduledTime: _selectedDate!,
-                                  donorId: _donorIdController.text,
+                                  donorId: '',
                                   notes: _notesController.text,
-                                  collectionCenterId:
-                                      _collectionCenterIdController.text,
+                                  collectionCenterId: _selectedCenter?.id ??
+                                      widget.appointment?.collectionCenterId ??
+                                      '',
                                 );
+
                                 if (widget.appointment == null) {
                                   context.read<AppointmentBloc>().add(
                                       AddAppointmentEvent(

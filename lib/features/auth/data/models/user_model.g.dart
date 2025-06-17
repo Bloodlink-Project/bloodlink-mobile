@@ -22,6 +22,8 @@ _UserModel _$UserModelFromJson(Map<String, dynamic> json) => _UserModel(
           ? null
           : DateTime.parse(json['last_donation_date'] as String),
       isEligible: json['is_eligible'] as bool?,
+      maxStreak: (json['max_streak'] as num?)?.toInt(),
+      currentStreak: (json['streak'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
@@ -30,29 +32,13 @@ Map<String, dynamic> _$UserModelToJson(_UserModel instance) =>
       'email': instance.email,
       'first_name': instance.firstName,
       'last_name': instance.lastName,
-      'gender': _$GenderEnumMap[instance.gender],
+      'gender': Gender.toJson(instance.gender),
       'date_of_birth': instance.dateOfBirth?.toIso8601String(),
       'is_active': instance.isActive,
       'phone_number': instance.phoneNumber,
-      'blood_group': _$BloodGroupEnumMap[instance.bloodGroup],
+      'blood_group': BloodGroup.toJson(instance.bloodGroup),
       'last_donation_date': instance.lastDonationDate?.toIso8601String(),
       'is_eligible': instance.isEligible,
+      'max_streak': instance.maxStreak,
+      'streak': instance.currentStreak,
     };
-
-const _$GenderEnumMap = {
-  Gender.male: 'male',
-  Gender.female: 'female',
-  Gender.unknown: 'unknown',
-};
-
-const _$BloodGroupEnumMap = {
-  BloodGroup.aPositive: 'aPositive',
-  BloodGroup.aNegative: 'aNegative',
-  BloodGroup.bPositive: 'bPositive',
-  BloodGroup.bNegative: 'bNegative',
-  BloodGroup.abPositive: 'abPositive',
-  BloodGroup.abNegative: 'abNegative',
-  BloodGroup.oPositive: 'oPositive',
-  BloodGroup.oNegative: 'oNegative',
-  BloodGroup.unknown: 'unknown',
-};

@@ -13,7 +13,7 @@ abstract class PatientModel with _$PatientModel {
   const factory PatientModel({
     required String id,
     @JsonKey(name: 'date_of_birth') DateTime? dateOfBirth,
-    @JsonKey(fromJson: Gender.fromJson) Gender? gender,
+    @JsonKey(fromJson: Gender.fromJson, toJson: Gender.toJson) Gender? gender,
   }) = _PatientModel;
 
   factory PatientModel.fromJson(Map<String, dynamic> json) =>
