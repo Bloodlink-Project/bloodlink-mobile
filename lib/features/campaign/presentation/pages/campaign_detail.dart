@@ -22,7 +22,7 @@ class CampaignDetailScreen extends StatelessWidget {
         .read<CollectionCenterBloc>()
         .add(GetSingleCollectionCenterEvent(campaign.collectionCenterId!));
     // Wait for the state to update
-    await Future.delayed(const Duration(milliseconds: 300));
+    // await Future.delayed(const Duration(milliseconds: 300));
 
     final state = context.read<CollectionCenterBloc>().state;
     if (state is SingleCollectionCenterLoadedState) {

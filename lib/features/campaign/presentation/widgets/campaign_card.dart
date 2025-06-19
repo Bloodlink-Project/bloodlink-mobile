@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
+import '../../../collection_center/presentation/bloc/collection_center_bloc.dart';
 import '../../domain/entities/campaign.dart';
 
 class CampaignCard extends StatelessWidget {
@@ -15,6 +17,11 @@ class CampaignCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (campaign.collectionCenterId != null) {
+      context.read<CollectionCenterBloc>().add(
+            GetSingleCollectionCenterEvent(campaign.collectionCenterId!),
+          );
+    }
     return Card(
       elevation: 2,
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
@@ -88,12 +95,29 @@ class CampaignCard extends StatelessWidget {
                       color: const Color(0xFFDD2804),
                     ),
                     const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        campaign.collectionCenterId!,
-                        style: Theme.of(context).textTheme.bodySmall,
-                        overflow: TextOverflow.ellipsis,
-                      ),
+                    BlocBuilder<CollectionCenterBloc, CollectionCenterState>(
+                      builder: (context, state) {
+                        if (state is SingleCollectionCenterLoadedState &&
+                            state.collectionCenter.id ==
+                                campaign.collectionCenterId) {
+                          return Expanded(
+                            child: Text(
+                              state.collectionCenter
+                                  .name, // Display the name instead of ID
+                              style: Theme.of(context).textTheme.bodySmall,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          );
+                        }
+                        // Show loading or ID as fallback
+                        return Expanded(
+                          child: Text(
+                            'Loading...',
+                            style: Theme.of(context).textTheme.bodySmall,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
