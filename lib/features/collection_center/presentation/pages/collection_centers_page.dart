@@ -20,7 +20,7 @@ class _CollectionCentersPageState extends State<CollectionCentersPage> {
   final TextEditingController _searchController = TextEditingController();
 
   // Primary color
-  final Color primaryColor = const Color(0xFFfa360f);
+  final Color primaryColor = const Color(0xFFDD2804);
 
   @override
   void initState() {

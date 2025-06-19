@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/presentation/routes/app_routes.dart';
 import '../../../../core/presentation/utils.dart';
+import '../../../../core/presentation/widgets/bottom_nav_bar.dart';
 import '../bloc/auth_bloc.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -321,6 +322,7 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      bottomNavigationBar: BottomNavBar(currentIndex: 3),
       backgroundColor: const Color(0xFFF8FAFC),
       appBar: AppBar(
         title: const Text(
@@ -331,8 +333,14 @@ class _ProfilePageState extends State<ProfilePage> {
             fontSize: 20,
           ),
         ),
-        backgroundColor: const Color(0xFFfa360f),
+        // back button
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () => context.pop(),
+        ),
+        backgroundColor: const Color(0xFFDD2804),
         elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
         actions: [
           IconButton(
             onPressed: _logout,
@@ -353,7 +361,7 @@ class _ProfilePageState extends State<ProfilePage> {
                     width: 80,
                     height: 80,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFfa360f).withOpacity(0.1),
+                      color: const Color(0xFFDD2804).withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Icon(
@@ -417,7 +425,7 @@ class _ProfilePageState extends State<ProfilePage> {
                 child: ElevatedButton(
                   onPressed: _updateProfile,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFFfa360f),
+                    backgroundColor: const Color(0xFFDD2804),
                     foregroundColor: Colors.white,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(

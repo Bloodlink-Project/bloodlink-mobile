@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/presentation/routes/app_routes.dart';
+import '../../../../core/presentation/widgets/bottom_nav_bar.dart';
 import '../../../../core/presentation/widgets/snackbar.dart';
 
 import '../../../auth/presentation/widgets/gradient_button.dart';
@@ -83,8 +84,19 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Schedule Appointment'),
+          title: const Text(
+            'Schedule Appointment',
+            style: TextStyle(
+              fontWeight: FontWeight.w600,
+              color: Colors.white,
+              fontSize: 20,
+            ),
+          ),
+          elevation: 0,
+          iconTheme: const IconThemeData(color: Colors.white),
+          backgroundColor: const Color(0xFFDD2804),
         ),
+        bottomNavigationBar: BottomNavBar(currentIndex: 1),
         body: Container(
           height: 690.h,
           decoration: BoxDecoration(
@@ -331,7 +343,7 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                         },
                         child: SizedBox(
                           width: double.infinity,
-                          child: GradientButton(
+                          child: ElevatedButton(
                             onPressed: () {
                               if (_formKey.currentState!.validate() &&
                                   _selectedCenter != null) {
@@ -357,9 +369,23 @@ class _AppointmentFormScreenState extends State<AppointmentFormScreen> {
                                 }
                               }
                             },
-                            text: widget.appointment == null
-                                ? 'Schedule Appointment'
-                                : 'Update Appointment',
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: const Color(0xFFDD2804),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                            ),
+                            child: Text(
+                              widget.appointment == null
+                                  ? 'Schedule Appointment'
+                                  : 'Update Appointment',
+                              style: TextStyle(
+                                fontSize: 16.sp,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         ),
                       ),

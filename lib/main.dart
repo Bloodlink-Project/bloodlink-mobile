@@ -6,6 +6,7 @@ import 'bloc_observer.dart';
 import 'core/presentation/routes/router.dart';
 import 'features/appointment/presentation/bloc/appointment_bloc.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/campaign/presentation/bloc/campaign_bloc.dart';
 import 'features/collection_center/presentation/bloc/collection_center_bloc.dart';
 import 'features/transfusions/presentation/bloc/transfusion_bloc.dart';
 import 'injection_container.dart' as di;
@@ -31,6 +32,11 @@ class App extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               di.serviceLocator<AuthBloc>()..add(const AuthLoadRequested()),
+        ),
+
+        // CampaignBloc
+        BlocProvider(
+          create: (context) => di.serviceLocator<CampaignBloc>(),
         ),
 
         // AppointmentBloc

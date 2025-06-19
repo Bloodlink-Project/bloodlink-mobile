@@ -52,7 +52,7 @@ class AppointmentCard extends StatelessWidget {
                         style:
                             Theme.of(context).textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: Theme.of(context).colorScheme.primary,
+                                  color: const Color(0xFFDD2804),
                                 ),
                       ),
                     ],

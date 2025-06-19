@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/presentation/widgets/bottom_nav_bar.dart';
 import '../bloc/appointment_bloc.dart';
 import 'appointment_form.dart';
 
@@ -20,6 +21,7 @@ class AppointmentDetailScreen extends StatelessWidget {
         } else if (state is SingleAppointmentLoadedState) {
           final appointment = state.appointment;
           return Scaffold(
+            bottomNavigationBar: BottomNavBar(currentIndex: 1),
             appBar: AppBar(
               title: const Text('Appointment Details'),
               actions: [

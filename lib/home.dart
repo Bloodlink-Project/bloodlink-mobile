@@ -69,7 +69,16 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const CircleAvatar(),
+        //  add a female or male profile icon based on gender
+        CircleAvatar(
+          radius: 24,
+          backgroundColor: Colors.grey[200],
+          child: Icon(
+            Icons.person,
+            size: 32,
+            color: const Color(0xFFDD2804),
+          ),
+        ),
         const SizedBox(width: 12),
         const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -144,7 +153,7 @@ class _DonateBanner extends StatelessWidget {
                         fontSize: 18,
                         fontWeight: FontWeight.bold)),
                 SizedBox(height: 8),
-                Text('20 minutes is all that needed to save some one life',
+                Text('20 minutes is all that\'s needed to save someone\'s life',
                     style: TextStyle(color: Colors.white70)),
               ],
             ),
@@ -175,15 +184,25 @@ class _BottomNavBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           Icon(Icons.water_drop, color: Colors.red), // Home
-          Icon(Icons.calendar_today), // Appointments
+          GestureDetector(
+            child: Icon(Icons.calendar_today), // Appointments
+            onTap: () => {
+              context.push(Routes.appointments),
+            },
+          ),
           SizedBox(width: 40), // Space for FAB
-          Icon(Icons.campaign), // Campaign
+          GestureDetector(
+            child: Icon(Icons.campaign), // Appointments
+            onTap: () => {
+              context.push(Routes.campaigns),
+            },
+          ),
           GestureDetector(
             child: Icon(Icons.person_outline),
             onTap: () => {
               context.push(Routes.profile),
             },
-          ), // Profile
+          ),
         ],
       ),
     );

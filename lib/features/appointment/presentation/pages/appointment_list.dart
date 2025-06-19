@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/presentation/widgets/bottom_nav_bar.dart';
 import '../../../../core/presentation/widgets/snackbar.dart';
-import '../../../../injection_container.dart';
-import '../../../auth/domain/domain.dart';
-import '../../domain/domain.dart';
 import '../bloc/appointment_bloc.dart';
 import '../widgets/appointment_card.dart';
 import 'appointment_form.dart';
@@ -14,10 +12,36 @@ class AppointmentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+    });
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Appointments Scheduled'),
+        title: const Text(
+          'Appointments Scheduled',
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+            fontSize: 20,
+          ),
+        ),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.white),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            onPressed: () {
+              context.read<AppointmentBloc>().add(LoadAllAppointmentsEvent());
+            },
+          ),
+        ],
+        backgroundColor: const Color(0xFFDD2804),
       ),
+      bottomNavigationBar: BottomNavBar(currentIndex: 1),
       body: AppointmentListView(),
       floatingActionButton: Builder(
         builder: (context) => FloatingActionButton(

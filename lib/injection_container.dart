@@ -8,6 +8,9 @@ import 'core/network/network_info.dart';
 import 'features/appointment/data/data.dart';
 import 'features/appointment/domain/domain.dart';
 import 'features/appointment/presentation/bloc/appointment_bloc.dart';
+import 'features/campaign/data/data.dart';
+import 'features/campaign/domain/domain.dart';
+import 'features/campaign/presentation/bloc/campaign_bloc.dart';
 import 'features/auth/data/data.dart';
 import 'features/auth/domain/domain.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
@@ -92,6 +95,32 @@ Future<void> init() async {
       AppointmentLocalDatasourceImpl(sharedPreferences: serviceLocator()));
   serviceLocator.registerLazySingleton<AppointmentRemoteDatasource>(
       () => AppointmentRemoteDatasourceImpl(client: serviceLocator()));
+
+  //! Feature_#3 (Campaign) -----------------------------------------------------
+  // Bloc
+  serviceLocator.registerFactory(() => CampaignBloc(
+        getCurrentUser: serviceLocator<GetCurrentUser>(),
+        getAllCampaigns: serviceLocator<GetCampaigns>(),
+        getCampaign: serviceLocator<GetCampaignById>(),
+      ));
+
+  // Use cases
+  serviceLocator.registerLazySingleton(() => GetCampaigns(serviceLocator()));
+  serviceLocator.registerLazySingleton(() => GetCampaignById(serviceLocator()));
+
+  // Repository
+  serviceLocator.registerLazySingleton<CampaignRepository>(() =>
+      CampaignRepositoryImpl(
+          client: serviceLocator(),
+          remoteDataSource: serviceLocator(),
+          localDataSource: serviceLocator(),
+          networkInfo: serviceLocator()));
+
+  // Data
+  serviceLocator.registerLazySingleton<CampaignLocalDatasource>(
+      () => CampaignLocalDatasourceImpl(sharedPreferences: serviceLocator()));
+  serviceLocator.registerLazySingleton<CampaignRemoteDatasource>(
+      () => CampaignRemoteDatasourceImpl(client: serviceLocator()));
 
   //! Feature_#3 (Transfusion) -----------------------------------------------------
   // Bloc

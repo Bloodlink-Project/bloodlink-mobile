@@ -5,6 +5,7 @@ import '../../../features/appointment/presentation/pages/appointment_form.dart';
 import '../../../features/appointment/presentation/pages/appointment_list.dart';
 import '../../../features/auth/presentation/pages/profile.dart';
 import '../../../features/auth/presentation/presentation.dart';
+import '../../../features/campaign/presentation/pages/campaign_screen.dart';
 import '../../../features/collection_center/domain/entities/collection_center.dart';
 import '../../../features/collection_center/presentation/pages/collection_centers_page.dart';
 import '../../../home.dart';
@@ -87,6 +88,12 @@ final router = GoRouter(
       //     ),
       //   ]),
       // ),
+    ),
+
+    // Campaign Routes
+    GoRoute(
+      path: Routes.campaigns,
+      builder: (context, state) => const CampaignScreen(),
     ),
 
     // Appointment Routes
